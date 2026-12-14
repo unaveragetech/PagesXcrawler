@@ -53,6 +53,9 @@ jobs:
 
     - name: Parse inputs
       id: parse-inputs
+      env:
+        ISSUE_TITLE_TEXT: ${{ github.event.issue.title }}
+        ISSUE_NUMBER_TEXT: ${{ github.event.issue.number }}
       run: |
         if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
           {
@@ -64,8 +67,8 @@ jobs:
             echo "ISSUE_NUMBER=0"
           } >> "$GITHUB_ENV"
         else
-          issue_title="${{ github.event.issue.title }}"
-          issue_number="${{ github.event.issue.number }}"
+          issue_title="$ISSUE_TITLE_TEXT"
+          issue_number="$ISSUE_NUMBER_TEXT"
 
           post_comment() {
             curl -X POST \
