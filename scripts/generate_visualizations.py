@@ -133,53 +133,18 @@ def generate_pdf_report(chart_paths, run_id):
     return report_path
 
 def update_html_with_visualizations(chart_paths):
-    """Insert charts into the index.html dashboard, replacing any previous visualization section."""
-    html_path = os.path.join(BASE_DIR, "index.html")
-    if not os.path.exists(html_path):
-        print("No HTML dashboard to update.")
-        return
+    """Keep the dynamic dashboard intact.
 
-    with open(html_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    # Remove any existing visualization section to avoid duplicates on repeated runs
-    content = re.sub(
-        r'<!-- Visualizations Section -->.*?<!-- End Visualizations Section -->',
-        '',
-        content,
-        flags=re.DOTALL
-    )
-
-    # Build new visualization block
-    html_block = f"""<!-- Visualizations Section -->
-<div class="bg-white rounded-xl shadow-md p-6 mb-8">
-  <h2 class="text-xl font-bold text-gray-800 mb-6">📊 Data Visualizations</h2>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div>
-      <h3 class="text-lg font-semibold mb-2">Pages by Domain</h3>
-      <img src="{chart_paths['domains_chart']}" alt="Domains Chart" class="w-full rounded-lg">
-    </div>
-    <div>
-      <h3 class="text-lg font-semibold mb-2">Word Count Distribution</h3>
-      <img src="{chart_paths['words_chart']}" alt="Words Chart" class="w-full rounded-lg">
-    </div>
-    <div class="md:col-span-2">
-      <h3 class="text-lg font-semibold mb-2">Average Links per Page</h3>
-      <img src="{chart_paths['links_chart']}" alt="Links Chart" class="w-full rounded-lg">
-    </div>
-  </div>
-</div>
-<!-- End Visualizations Section -->
-"""
-
-    if "<!-- Filter Controls -->" in content:
-        content = content.replace("<!-- Filter Controls -->", html_block + "\n<!-- Filter Controls -->")
-        with open(html_path, "w", encoding="utf-8") as f:
-            f.write(content)
-        print("HTML dashboard updated with visualizations.")
-    else:
-        print("Could not insert visualizations: '<!-- Filter Controls -->' marker not found.")
-
+    index.html is now a runtime shell (scripts/dashboard_template.html) that
+    fetches data/scans/index.json + data/crawls/index.json and draws its own
+    charts for whichever scan/crawl is selected.  Injecting static chart
+    images for the latest crawl would go stale the moment another report is
+    selected, so this step only regenerates the shell + indexes.  The PNG
+    charts are still produced for the PDF report.
+    """
+    update_html.update_html()
+    print("Dynamic dashboard regenerated (charts are drawn in-browser).")
+    return
 def main():
     run_id = os.getenv("GITHUB_RUN_ID", "local")
     print("Running updater to generate base HTML...")

@@ -1,891 +1,266 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PagesXcrawler – Results Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .metric-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-        .description-text {
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .description-text.expanded {
-            display: block;
-        }
-        .chart-container {
-            height: 300px;
-        }
-        @media (max-width: 768px) {
-            .chart-container {
-                height: 200px;
-            }
-        }
-        .result-item { transition: background-color 0.15s; }
-    </style>
-</head>
-<body class="bg-gray-50">
-    <div class="min-h-screen">
-        <!-- Header -->
-        <header class="bg-indigo-600 text-white shadow-lg">
-            <div class="container mx-auto px-4 py-6">
-                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div class="flex items-center">
-                        <i class="fas fa-spider text-2xl mr-3"></i>
-                        <h1 class="text-2xl font-bold">PagesXcrawler – Results Dashboard</h1>
-                    </div>
-                    <nav class="flex items-center gap-3 flex-wrap justify-center">
-                        <a href="scan.html" class="flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 rounded-lg text-sm font-medium transition"><i class="fas fa-satellite-dish"></i> Deep Scanner (IP/domain)</a>
-                        <a href="past_crawls.html"
-                           class="flex items-center gap-1 bg-indigo-500 hover:bg-indigo-400 px-3 py-1.5 rounded-lg text-sm font-medium transition">
-                            <i class="fas fa-history"></i> Past Crawls
-                        </a>
-                        <a href="https://github.com/unaveragetech/PagesXcrawler/issues/new"
-                           target="_blank"
-                           class="flex items-center gap-1 bg-indigo-500 hover:bg-indigo-400 px-3 py-1.5 rounded-lg text-sm font-medium transition">
-                            <i class="fas fa-plus"></i> New Crawl
-                        </a>
-                        <div class="relative">
-                            <input type="text" id="searchInput" placeholder="Search results…"
-                                   class="w-48 md:w-64 px-4 py-2 rounded-lg bg-indigo-500 text-white placeholder-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-300">
-                            <i class="fas fa-search absolute right-3 top-2.5 text-indigo-200"></i>
-                        </div>
-                    </nav>
-                </div>
-                <div class="mt-3 flex items-center text-sm">
-                    <span class="bg-indigo-500 px-3 py-1 rounded-full mr-2">Last Updated:</span>
-                    <span class="text-indigo-200">2026-12-17 06:07:32</span>
-                </div>
-            </div>
-        </header>
-
-        <!-- Main Content -->
-        <main class="container mx-auto px-4 py-8">
-
-            <!-- Summary Cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-blue-100 text-blue-600">
-                            <i class="fas fa-file-alt"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Pages</p>
-                            <h3 class="text-xl font-bold">12</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-green-100 text-green-600">
-                            <i class="fas fa-link"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Links</p>
-                            <h3 class="text-xl font-bold">169</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-purple-100 text-purple-600">
-                            <i class="fas fa-image"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Images</p>
-                            <h3 class="text-xl font-bold">21</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-yellow-100 text-yellow-600">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">JS Files</p>
-                            <h3 class="text-xl font-bold">123</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-pink-100 text-pink-600">
-                            <i class="fas fa-paint-brush"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">CSS Files</p>
-                            <h3 class="text-xl font-bold">148</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-orange-100 text-orange-600">
-                            <i class="fas fa-film"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Media</p>
-                            <h3 class="text-xl font-bold">0</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Charts Section -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <h2 class="text-lg font-semibold mb-4 text-gray-800">Links Distribution</h2>
-                    <div class="chart-container">
-                        <canvas id="linksChart"></canvas>
-                    </div>
-                </div>
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <h2 class="text-lg font-semibold mb-4 text-gray-800">Content Metrics (avg vs max per page)</h2>
-                    <div class="chart-container">
-                        <canvas id="contentChart"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Visualizations Section -->
-<div class="bg-white rounded-xl shadow-md p-6 mb-8">
-  <h2 class="text-xl font-bold text-gray-800 mb-6">📊 Data Visualizations</h2>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div>
-      <h3 class="text-lg font-semibold mb-2">Pages by Domain</h3>
-      <img src="visualizations/domains_chart.png" alt="Domains Chart" class="w-full rounded-lg">
-    </div>
-    <div>
-      <h3 class="text-lg font-semibold mb-2">Word Count Distribution</h3>
-      <img src="visualizations/words_chart.png" alt="Words Chart" class="w-full rounded-lg">
-    </div>
-    <div class="md:col-span-2">
-      <h3 class="text-lg font-semibold mb-2">Average Links per Page</h3>
-      <img src="visualizations/links_chart.png" alt="Links Chart" class="w-full rounded-lg">
-    </div>
-  </div>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PagesXcrawler — Results Dashboard</title>
+<style>
+:root{--bg:#0b1020;--card:#141b33;--card2:#0d1430;--ink:#e8ecf8;--mut:#93a0c2;--acc:#6ea8fe;--acc2:#3fb68b;--warn:#e0a83e;--bad:#e05d5d;--line:#26305a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header{padding:24px 16px;background:linear-gradient(120deg,#1b2450,#123)}
+.wrap{max-width:1180px;margin:auto;padding:16px}header .wrap{padding:0}
+h1{margin:0 0 6px;font-size:1.6rem}h2{margin:0 0 10px;font-size:1.15rem}h3{margin:14px 0 6px;color:var(--acc)}
+.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.stat b{font-size:1.35rem;display:block;overflow-wrap:anywhere}.stat span{color:var(--mut);font-size:.85rem;overflow-wrap:anywhere}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.tab{background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:99px;cursor:pointer;font-size:.95rem}
+.tab[aria-selected="true"]{background:var(--acc);color:#04122e;font-weight:700}
+select,input,button{font-size:1rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);max-width:100%}
+button{cursor:pointer}.primary{background:var(--acc);color:#04122e;font-weight:700;border-color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row select{flex:1;min-width:min(320px,100%)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--mut)}code{background:var(--card2);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.78rem;border:1px solid var(--line);margin:2px}
+.ok{color:var(--acc2)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.bar-row{display:grid;grid-template-columns:minmax(90px,150px) 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.bar{height:14px;background:var(--card2);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.page{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--card2)}
+.page h3{margin:0 0 4px;color:var(--ink);overflow-wrap:anywhere}.metrics{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.notice{border-left:4px solid var(--warn)}.error{border-left:4px solid var(--bad)}
+[hidden]{display:none!important}
+@media(max-width:640px){h1{font-size:1.3rem}.wrap{padding:12px}.tab{flex:1;padding:10px 6px;font-size:.88rem}.bar-row{grid-template-columns:90px 1fr 56px}}
+</style></head><body>
+<header><div class="wrap">
+<h1>🕷️ PagesXcrawler — Results Dashboard</h1>
+<p class="sub">Latest deep scan and latest crawl, with every past scan and crawl selectable.
+Data is loaded live from the committed JSON indexes (cache-busted, no-store).</p>
+<div class="row">
+<a href="scan.html"><button class="primary">🔎 Deep Scanner (IP/domain)</button></a>
+<a href="past_crawls.html"><button>📜 Past crawls page</button></a>
+<a href="https://github.com/unaveragetech/PagesXcrawler/issues/new" target="_blank" rel="noopener"><button>＋ New scan / crawl</button></a>
+<button id="refresh">↻ Reload data</button>
 </div>
-<!-- End Visualizations Section -->
+<nav class="tabs" role="tablist" aria-label="Dashboard views">
+<button class="tab" role="tab" data-view="scan">Latest Scan</button>
+<button class="tab" role="tab" data-view="crawl">Latest Crawl</button>
+<button class="tab" role="tab" data-view="past-scans">Past Scans</button>
+<button class="tab" role="tab" data-view="past-crawls">Past Crawls</button>
+</nav>
+<p class="sub" id="loaded-line">Loading indexes…</p>
+</div></header>
+<main class="wrap">
+<section id="view-scan">
+<div class="card"><h2>Scan report</h2><div class="row">
+<label for="scan-select">Loaded scan</label><select id="scan-select" aria-label="Choose scan to load"></select>
+<a id="scan-full" href="scan.html"><button class="primary">Full scan report →</button></a></div></div>
+<div id="scan-body"><p class="sub">Loading latest scan…</p></div>
+</section>
+<section id="view-crawl" hidden>
+<div class="card"><h2>Crawl results</h2><div class="row">
+<label for="crawl-select">Loaded crawl</label><select id="crawl-select" aria-label="Choose crawl to load"></select></div></div>
+<div id="crawl-body"><p class="sub">Loading latest crawl…</p></div>
+</section>
+<section id="view-past-scans" hidden><div class="card"><h2>Past scans</h2><div id="past-scans-body">Loading…</div></div></section>
+<section id="view-past-crawls" hidden><div class="card"><h2>Past crawls</h2><div id="past-crawls-body">Loading…</div></div></section>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>Number(v||0).toLocaleString();
+const safeHref=u=>/^https?:\/\//i.test(String(u||""))?esc(u):"#";
+async function getJSON(path){
+  const r=await fetch(path+(path.includes("?")?"&":"?")+"v="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error(path+" → HTTP "+r.status);
+  return r.json();
+}
+let scanIndex=[],crawlIndex=[],currentView="scan";
+function show(view){
+  currentView=view;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.view===view?"true":"false"));
+  ["scan","crawl","past-scans","past-crawls"].forEach(v=>$("#view-"+v).hidden=v!==view);
+  if(location.hash!=="#"+view)history.replaceState(null,"","#"+view);
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>show(t.dataset.view));
+function errBox(title,e){return `<div class="card error"><h2>${esc(title)}</h2><p>${esc(e.message||e)}</p>
+<p class="sub">The index or report could not be loaded. Nothing is hidden — try Reload data, or check the committed JSON in the repository.</p></div>`;}
+function emptyBox(title,msg){return `<div class="card notice"><h2>${esc(title)}</h2><p>${esc(msg)}</p></div>`;}
 
-<!-- Filter Controls -->
-            <div class="bg-white rounded-xl shadow-md p-6 mb-8">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-                    <h2 class="text-xl font-bold text-gray-800">Crawled Pages (12)</h2>
-                    <div class="flex flex-wrap gap-2">
-                        <select id="domainFilter" class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
-                            <option value="">All Domains</option><option value="Minewind.com">Minewind.com (12)</option>
-                        </select>
-                        <select id="depthFilter" class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
-                            <option value="">All Depths</option><option value="0">Depth 0</option><option value="1">Depth 1</option><option value="2">Depth 2</option><option value="3">Depth 3</option><option value="4">Depth 4</option>
-                        </select>
-                        <button id="filterButton" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
-                            <i class="fas fa-filter mr-2"></i> Filter
-                        </button>
-                    </div>
-                </div>
+/* ---------- Scan view ---------- */
+function scanSummary(r,file){
+  const S=r.sections||{},d=n=>(S[n]||{}).data||{};
+  const tls=d("tls"),http=d("http"),ports=d("ports"),ct=d("certificate_transparency"),
+        em=d("email_security"),rdap=d("rdap"),ip=d("ip_intelligence"),bl=d("blocklists");
+  const httpsFinal=(http.https||{}).final||{},httpsChain=(http.https||{}).chain||[];
+  const open=(ports.open||[]).map(p=>p.port).join(", ")||"none found";
+  const expiry=tls.days_until_expiry??tls.days_to_expiry;
+  const verdict=em.verdict||{};
+  const listed=(bl.listed_on||[]).length,inconclusive=(bl.inconclusive_on||[]).length;
+  const cards=[
+    ["Target",(r.target||{}).display||r.input,(r.target||{}).kind||""],
+    ["Scanned",r.scanned_at||"—",(r.duration_ms??"—")+" ms total"],
+    ["Resolved IPs",(r.resolved_ips||[]).length,(r.resolved_ips||[]).join(", ")],
+    ["TLS",tls.protocol||"—",[tls.issuer&&(tls.issuer.organizationName||tls.issuer.commonName),expiry!==undefined&&expiry!==null?expiry+" days to expiry":""].filter(Boolean).join(" · ")],
+    ["HTTPS status",httpsFinal.status??(httpsChain[0]||{}).status??"—",httpsFinal.title||""],
+    ["Open ports",open,(ports.checked??"—")+" checked"],
+    ["CT certificates",ct.certificates??"—",((ct.subdomains||[]).join(", ")||"no subdomains found")],
+    ["Email SPF / DMARC / DKIM",`${verdict.spf?"SPF ✓":"SPF ✗"} · ${verdict.dmarc?"DMARC ✓":"DMARC ✗"} · ${verdict.dkim_any_selector?"DKIM ✓":"DKIM —"}`,
+      em.dmarc_issue||em.dkim_note||""],
+    ["Blocklists",listed?listed+" listed":"not listed",inconclusive?inconclusive+" inconclusive (query blocked)":""],
+    ["Source conflicts",(r.conflicts||[]).length,(r.conflicts||[]).map(c=>c.section+"."+c.field).join(", ")],
+  ];
+  let h=`<div class="grid">${cards.map(c=>`<div class="stat"><span>${esc(c[0])}</span><b>${esc(c[1])}</b><span>${esc(c[2])}</span></div>`).join("")}</div>`;
+  if(r.blocked)h+=`<div class="card error"><h2>Blocked</h2><p>${esc(r.blocked)}</p></div>`;
+  const dns=d("dns"),records=dns.records||{};
+  const ans=t=>(((records[t]||{}).cloudflare||{}).answers||[]).map(a=>a.data);
+  const dnsRows=["A","AAAA","CNAME","NS","MX","TXT","CAA"].filter(t=>ans(t).length)
+    .map(t=>`<tr><th>${t}</th><td>${ans(t).map(x=>`<code>${esc(x)}</code>`).join("<br>")}</td>
+      <td class="${(records[t]||{}).agree?"ok":"warn"}">${(records[t]||{}).agree?"resolvers agree":"resolvers differ"}</td></tr>`).join("");
+  h+=`<div class="card"><h2>DNS &amp; registration</h2>
+    ${dnsRows?`<table><tr><th>Type</th><th>Answers</th><th>Cross-check</th></tr>${dnsRows}</table>`:"<p>No DNS answers recorded.</p>"}
+    <table>
+    <tr><th>Registrar</th><td>${esc(((rdap.entities||[])[0]||{}).name||"—")}</td></tr>
+    <tr><th>Domain expires</th><td>${esc((rdap.events||{}).expiration||"—")}</td></tr>
+    <tr><th>ASN / org</th><td>${esc(ip.asn?"AS"+ip.asn:"—")} ${esc((((ip.sources||{})["ip-api"]||{}).org)||"")}</td></tr>
+    <tr><th>Geo (ip-api)</th><td>${esc([(((ip.sources||{})["ip-api"]||{}).city),(((ip.sources||{})["ip-api"]||{}).country)].filter(Boolean).join(", ")||"—")}</td></tr>
+    <tr><th>TLS SANs</th><td>${esc((tls.san_dns||[]).join(", ")||"—")}</td></tr>
+    </table></div>`;
+  h+=`<div class="card"><h2>Sections</h2><p>${Object.entries(S).map(([n,s])=>
+    `<span class="pill ${s.status==="ok"?"ok":s.status==="skipped"?"warn":"bad"}">${esc(n)}: ${esc(s.status)}</span>`).join("")}</p>
+    <p class="sub">Full detail — every source, header, banner and record — is on the
+    <a href="scan.html${file?"?file="+encodeURIComponent(file):""}">full scan report</a>.</p></div>`;
+  return h;
+}
+async function loadScan(entry){
+  const body=$("#scan-body");
+  if(!entry){body.innerHTML=emptyBox("No scans yet","Submit an issue titled “scan: example.com” and the report will appear here.");return;}
+  body.innerHTML=`<p class="sub">Loading scan ${esc(entry.target)}…</p>`;
+  $("#scan-full").href="scan.html?file="+encodeURIComponent(entry.file);
+  try{
+    const r=await getJSON(entry.path||("data/scans/"+entry.file));
+    body.innerHTML=scanSummary(r,entry.file);
+  }catch(e){body.innerHTML=errBox("Could not load scan",e);}
+}
 
-                <!-- Results List -->
-                <div id="resultsContainer" class="space-y-4">
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="0">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Minewind | Next Generation Minecraft 2026</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 0</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">103</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">4</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">13</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">14</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">8</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">20</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="1">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Minewind | Next Generation Minecraft 2026</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 1</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com#wp--skip-link--target" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com#wp--skip-link--target</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">103</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">4</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">13</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">14</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">8</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">42</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="2">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Changelog – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 2</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/changelog" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/changelog</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Thank you for reporting bugs and sending us feedback. Your input is greatly appreciated! If something isn&#x27;t working, feels overpowered, buggy or needs improvement, pleas…
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">1,152</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">1</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">9</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">3</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">30</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="3">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Changelog – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 3</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/changelog#wp--skip-link--target" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/changelog#wp--skip-link--target</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Thank you for reporting bugs and sending us feedback. Your input is greatly appreciated! If something isn&#x27;t working, feels overpowered, buggy or needs improvement, pleas…
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">1,152</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">1</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">9</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">3</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">52</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">About – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/about" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/about</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Minewind is the most innovative Minecraft server in the world! Choose your path and go on an epic adventure to gather all the OP loot that suits your play style! A big v…
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">145</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">9</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">8</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">3</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">26</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Vote – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/vote" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/vote</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Typing /vote in-game or smashing buttons on this page will grant you fun and sometimes even useful rewards.
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">128</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">8</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">9</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">25</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">FAQ – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/faq" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/faq</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            How do I set my respawn point? Place your respawn bed or right click any bed in the world to set a respawn point. The respawn bed is infinite but has a slight cooldown.…
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">592</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">14</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">3</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">24</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Feedback – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/feedback/" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/feedback/</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Send us your thoughts. We&#x27;re always open to new ideas and ways to make things better. Whether it&#x27;s general changes, balance tweaks, new features,or something mind-blowin…
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">103</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">1</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">8</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">30</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Bug Report Form – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/bug-report-form/" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/bug-report-form/</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            We&#x27;re usually busy working on things. You can find the latest changelog here. If your issue isn’t resolved within 7 days, please submit additional bug report.
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">169</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">1</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">9</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">37</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Player Report – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/report" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/report</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Only fill this form if you strongly believe that somebody is cheating or breaking the rules.Keep in mind you can /mute anyone you think is being unpleasant and /unmute t…
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">128</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">1</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">27</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Bug Report Form – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/bugs" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/bugs</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            We&#x27;re usually busy working on things. You can find the latest changelog here. If your issue isn’t resolved within 7 days, please submit additional bug report.
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">169</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">1</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">9</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">25</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="Minewind.com" data-depth="4">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">Feedback – Minewind</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">Depth 4</span>
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ 200</span>
-                            </div>
-                        </div>
-                        <a href="https://Minewind.com/feedback" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">https://Minewind.com/feedback</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            Send us your thoughts. We&#x27;re always open to new ideas and ways to make things better. Whether it&#x27;s general changes, balance tweaks, new features,or something mind-blowin…
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">103</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">1</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">10</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">12</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">8</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">2</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">29</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+/* ---------- Crawl view ---------- */
+function bars(rows){
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  return rows.map(r=>`<div class="bar-row"><span>${esc(r[0])}</span>
+    <span class="bar"><i style="width:${Math.round(100*r[1]/max)}%"></i></span><span>${num(r[1])}</span></div>`).join("");
+}
+let crawlPages=[];
+function renderCrawlPages(){
+  const q=($("#crawl-search")||{}).value?.toLowerCase()||"";
+  const dom=($("#crawl-domain")||{}).value||"",dep=($("#crawl-depth")||{}).value||"";
+  const shown=crawlPages.filter(p=>(!q||JSON.stringify(p).toLowerCase().includes(q))
+    &&(!dom||hostOf(p.url)===dom)&&(!dep||String(p.depth)===dep));
+  $("#crawl-count").textContent=`Showing ${shown.length} of ${crawlPages.length} pages`;
+  $("#crawl-pages").innerHTML=shown.length?shown.map(p=>`<article class="page">
+    <h3>${esc(p.title||"No title")}</h3>
+    <a href="${safeHref(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>
+    <span class="pill">depth ${esc(p.depth)}</span>
+    <span class="pill ${p.status_code>=200&&p.status_code<300?"ok":p.status_code>=400?"bad":"warn"}">${esc(p.status_code||"—")}</span>
+    ${p.meta_description?`<p class="sub">${esc(p.meta_description)}</p>`:""}
+    <div class="metrics">${[["Words",p.word_count],["Images",p.image_count],["JS",p.js_files_count],
+      ["CSS",p.css_files_count],["Int links",p.internal_link_count],["Ext links",p.external_link_count],
+      ["Size",p.content_size]].map(m=>`<span class="pill">${m[0]}: ${num(m[1])}</span>`).join("")}</div>
+    </article>`).join("")
+    :emptyBox("No pages match","Clear the search/filter, or pick another crawl above.");
+}
+function hostOf(u){try{return new URL(u).host}catch(e){return ""}}
+function crawlSummary(pages,entry){
+  crawlPages=pages;
+  const sum=k=>pages.reduce((a,p)=>a+Number(p[k]||0),0);
+  const domains={},statuses={},depths=new Set();
+  pages.forEach(p=>{domains[hostOf(p.url)]=(domains[hostOf(p.url)]||0)+1;
+    statuses[p.status_code||"—"]=(statuses[p.status_code||"—"]||0)+1;depths.add(String(p.depth));});
+  const cards=[["Pages",pages.length,entry.target_url||""],["Crawled",entry.crawled_at||"—",""],
+    ["Links",sum("internal_link_count")+sum("external_link_count"),sum("internal_link_count")+" internal · "+sum("external_link_count")+" external"],
+    ["Words",sum("word_count"),""],["Images",sum("image_count"),""],
+    ["JS / CSS",sum("js_files_count")+" / "+sum("css_files_count"),""],
+    ["Domains",Object.keys(domains).length,Object.entries(domains).map(([k,v])=>k+" ("+v+")").join(", ")],
+    ["Statuses",Object.entries(statuses).map(([k,v])=>k+"×"+v).join("  "),""]];
+  let h=`<div class="grid">${cards.map(c=>`<div class="stat"><span>${esc(c[0])}</span><b>${esc(c[1])}</b><span>${esc(c[2])}</span></div>`).join("")}</div>`;
+  if(!pages.length)return h+emptyBox("This crawl recorded 0 pages",
+    "The archive file is empty (the target may have blocked the crawler or returned nothing). Pick another crawl above to compare.");
+  const avg=k=>Math.round(sum(k)/pages.length),mx=k=>Math.max(...pages.map(p=>Number(p[k]||0)));
+  h+=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="card"><h2>Links distribution</h2>${bars([["Internal",sum("internal_link_count")],
+      ["External",sum("external_link_count")],["Nofollow",sum("nofollow_link_count")],
+      ["Empty anchors",sum("empty_anchor_text_count")],["Keyword anchors",sum("keyword_rich_anchor_text_count")]])}</div>
+    <div class="card"><h2>Content per page (avg / max)</h2>${bars([["Words avg",avg("word_count")],["Words max",mx("word_count")],
+      ["Images avg",avg("image_count")],["Images max",mx("image_count")],["JS avg",avg("js_files_count")],
+      ["JS max",mx("js_files_count")],["CSS avg",avg("css_files_count")],["CSS max",mx("css_files_count")]])}</div></div>`;
+  h+=`<div class="card"><h2>Crawled pages</h2><div class="row">
+    <input id="crawl-search" type="search" placeholder="Search pages…" aria-label="Search crawled pages">
+    <select id="crawl-domain" aria-label="Filter by domain"><option value="">All domains</option>
+    ${Object.keys(domains).sort().map(d=>`<option>${esc(d)}</option>`).join("")}</select>
+    <select id="crawl-depth" aria-label="Filter by depth"><option value="">All depths</option>
+    ${[...depths].sort().map(d=>`<option value="${esc(d)}">Depth ${esc(d)}</option>`).join("")}</select></div>
+    <p class="sub" id="crawl-count"></p><div id="crawl-pages"></div></div>`;
+  return h;
+}
+async function loadCrawl(entry){
+  const body=$("#crawl-body");
+  if(!entry){body.innerHTML=emptyBox("No crawls yet","Submit an issue titled “crawl: https://example.com 2” and results will appear here.");return;}
+  body.innerHTML=`<p class="sub">Loading crawl ${esc(entry.label||entry.target_url||"")}…</p>`;
+  try{
+    const pages=await getJSON(entry.path);
+    if(!Array.isArray(pages))throw new Error(entry.path+" is not a page list");
+    body.innerHTML=crawlSummary(pages,entry);
+    ["crawl-search","crawl-domain","crawl-depth"].forEach(id=>{
+      const el=document.getElementById(id);if(el)el.addEventListener("input",renderCrawlPages);});
+    if(pages.length)renderCrawlPages();
+  }catch(e){body.innerHTML=errBox("Could not load crawl",e);}
+}
 
-                <div class="mt-4 text-sm text-gray-500" id="filterCount"></div>
-            </div>
-        </main>
-
-        <!-- Footer -->
-        <footer class="bg-gray-800 text-white py-8 mt-4">
-            <div class="container mx-auto px-4">
-                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-spider text-xl"></i>
-                            <span class="font-bold">PagesXcrawler</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1">Analyze and visualize web crawler results</p>
-                    </div>
-                    <div class="flex gap-4 items-center">
-                        <a href="past_crawls.html" class="text-gray-400 hover:text-white text-sm">
-                            <i class="fas fa-history mr-1"></i>Past Crawls
-                        </a>
-                        <a href="https://github.com/unaveragetech/PagesXcrawler" target="_blank" class="text-gray-400 hover:text-white">
-                            <i class="fab fa-github text-xl"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="border-t border-gray-700 mt-6 pt-6 text-sm text-gray-400">
-                    <p>© 2026 PagesXcrawler. All rights reserved.</p>
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        // Links Distribution Chart
-        const linksCtx = document.getElementById('linksChart').getContext('2d');
-        const linksChart = new Chart(linksCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Internal Links', 'External Links', 'Nofollow Links', 'Empty Anchors', 'Keyword Anchors'],
-                datasets: [{
-                    data: [
-                        114,
-                        55,
-                        6,
-                        6,
-                        16
-                    ],
-                    backgroundColor: [
-                        '#4F46E5',
-                        '#10B981',
-                        '#F59E0B',
-                        '#EF4444',
-                        '#8B5CF6'
-                    ],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'right',
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.label}: ${context.raw.toLocaleString()}`;
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-        // Content Metrics Chart
-        const contentCtx = document.getElementById('contentChart').getContext('2d');
-        const contentChart = new Chart(contentCtx, {
-            type: 'bar',
-            data: {
-                labels: ['Words', 'Images', 'JS Files', 'CSS Files'],
-                datasets: [{
-                    label: 'Average per Page',
-                    data: [
-                        337,
-                        2,
-                        10,
-                        12
-                    ],
-                    backgroundColor: '#4F46E5',
-                    borderRadius: 4
-                }, {
-                    label: 'Maximum',
-                    data: [
-                        1152,
-                        4,
-                        13,
-                        14
-                    ],
-                    backgroundColor: '#8B5CF6',
-                    borderRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            callback: function(value) {
-                                return value.toLocaleString();
-                            }
-                        }
-                    }
-                },
-                plugins: {
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${context.raw.toLocaleString()}`;
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-        // Filter functionality
-        function filterResults() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-            const domainFilter = document.getElementById('domainFilter').value;
-            const depthFilter = document.getElementById('depthFilter').value;
-            const items = document.querySelectorAll('.result-item');
-            let visible = 0;
-
-            items.forEach(item => {
-                const textContent = item.textContent.toLowerCase();
-                const domain = item.getAttribute('data-domain');
-                const depth = item.getAttribute('data-depth');
-
-                const matchesSearch = searchTerm === '' || textContent.includes(searchTerm);
-                const matchesDomain = domainFilter === '' || domain === domainFilter;
-                const matchesDepth = depthFilter === '' || depth === depthFilter;
-
-                if (matchesSearch && matchesDomain && matchesDepth) {
-                    item.style.display = 'block';
-                    visible++;
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-
-            const countEl = document.getElementById('filterCount');
-            if (countEl) {
-                countEl.textContent = visible < items.length
-                    ? `Showing ${visible} of ${items.length} pages`
-                    : '';
-            }
-        }
-
-        document.getElementById('searchInput').addEventListener('input', filterResults);
-        document.getElementById('filterButton').addEventListener('click', filterResults);
-        document.getElementById('domainFilter').addEventListener('change', filterResults);
-        document.getElementById('depthFilter').addEventListener('change', filterResults);
-
-        // Toggle description text expansion on click
-        document.querySelectorAll('.description-text').forEach(el => {
-            el.addEventListener('click', function() {
-                this.classList.toggle('expanded');
-            });
-        });
-    </script>
-</body>
-</html>
+/* ---------- Past views + boot ---------- */
+function pastScans(){
+  $("#past-scans-body").innerHTML=scanIndex.length?`<table><tr><th>Target</th><th>Kind</th><th>Scanned</th><th></th></tr>
+    ${scanIndex.map((s,i)=>`<tr><td>${esc(s.target)}</td><td>${esc(s.kind)}</td><td>${esc(s.scanned_at)}</td>
+    <td><button data-scan="${i}">Load in dashboard</button>
+    <a href="scan.html?file=${encodeURIComponent(s.file)}">Full report</a></td></tr>`).join("")}</table>`
+    :emptyBox("No past scans","No scan reports are in the index yet.");
+  document.querySelectorAll("[data-scan]").forEach(b=>b.onclick=()=>{
+    $("#scan-select").value=b.dataset.scan;show("scan");loadScan(scanIndex[+b.dataset.scan]);});
+}
+function pastCrawls(){
+  $("#past-crawls-body").innerHTML=crawlIndex.length?`<table><tr><th>Target</th><th>Crawled</th><th>Pages</th><th></th></tr>
+    ${crawlIndex.map((c,i)=>`<tr><td>${esc(c.label||c.target_url||c.file)}</td><td>${esc(c.crawled_at||"—")}</td>
+    <td>${num(c.pages)}</td><td><button data-crawl="${i}">Load in dashboard</button></td></tr>`).join("")}</table>`
+    :emptyBox("No past crawls","No crawl archives are in the index yet.");
+  document.querySelectorAll("[data-crawl]").forEach(b=>b.onclick=()=>{
+    $("#crawl-select").value=b.dataset.crawl;show("crawl");loadCrawl(crawlIndex[+b.dataset.crawl]);});
+}
+async function boot(){
+  $("#loaded-line").textContent="Loading indexes…";
+  const [scans,crawls]=await Promise.allSettled([getJSON("data/scans/index.json"),getJSON("data/crawls/index.json")]);
+  scanIndex=scans.status==="fulfilled"&&Array.isArray(scans.value)?scans.value:[];
+  crawlIndex=crawls.status==="fulfilled"&&Array.isArray(crawls.value)?crawls.value:[];
+  $("#scan-select").innerHTML=scanIndex.length
+    ?scanIndex.map((s,i)=>`<option value="${i}">${i===0?"Latest — ":""}${esc(s.target)} · ${esc(s.scanned_at)}</option>`).join("")
+    :`<option value="">No scans in index</option>`;
+  $("#crawl-select").innerHTML=crawlIndex.length
+    ?crawlIndex.map((c,i)=>`<option value="${i}">${i===0?"Latest — ":""}${esc(c.label||c.target_url||c.file)} · ${esc(c.crawled_at||"")} · ${num(c.pages)} pages</option>`).join("")
+    :`<option value="">No crawls in index</option>`;
+  const problems=[];
+  if(scans.status==="rejected")problems.push("scan index: "+scans.reason.message);
+  if(crawls.status==="rejected")problems.push("crawl index: "+crawls.reason.message);
+  $("#loaded-line").textContent=
+    `${scanIndex.length} scan(s) · ${crawlIndex.length} crawl(s) in index · loaded ${new Date().toLocaleTimeString()}`
+    +(problems.length?" · ⚠️ "+problems.join(" · "):"");
+  pastScans();pastCrawls();
+  const q=new URLSearchParams(location.search);
+  const si=Math.max(0,scanIndex.findIndex(s=>s.file===q.get("scan")||s.target===q.get("scan")));
+  const ci=Math.max(0,crawlIndex.findIndex(c=>c.path===q.get("crawl")||c.file===q.get("crawl")));
+  if(scanIndex.length)$("#scan-select").value=si;
+  if(crawlIndex.length)$("#crawl-select").value=ci;
+  await Promise.all([loadScan(scanIndex[si]),loadCrawl(crawlIndex[ci])]);
+}
+$("#scan-select").onchange=e=>loadScan(scanIndex[+e.target.value]);
+$("#crawl-select").onchange=e=>loadCrawl(crawlIndex[+e.target.value]);
+$("#refresh").onclick=boot;
+const start=(location.hash||"#scan").slice(1);
+show(["scan","crawl","past-scans","past-crawls"].includes(start)?start:"scan");
+boot();
+</script></body></html>

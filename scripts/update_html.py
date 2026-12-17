@@ -1,77 +1,48 @@
+"""Generate the dynamic PagesXcrawler dashboard and its data indexes.
+
+The dashboard (root ``index.html``) is a static shell copied from
+``scripts/dashboard_template.html``.  At runtime it fetches, cache-busted:
+
+  - ``data/scans/index.json``   every deep-scan report (newest first)
+  - ``data/crawls/index.json``  every crawl archive   (newest first)
+
+and renders Latest Scan / Latest Crawl / Past Scans / Past Crawls views with
+selectors to change which report is loaded.  Nothing is baked into the HTML,
+so a scan-only or crawl-only commit can never leave the dashboard showing
+stale or missing data: whichever workflow ran, it regenerates both indexes
+and the shell, and the page reads the freshest JSON on every load.
+
+``update_html()`` is called by the crawl workflow, the scan workflow, the
+visualizations step and the post-crawl workflow, so regeneration always
+preserves the dynamic dashboard.
+"""
+
+import ast
+import csv
+import glob
 import json
 import os
-import csv
-import ast
-from collections import defaultdict
-from urllib.parse import urlparse
-from html import escape
+import re
 from datetime import datetime
+from urllib.parse import urlparse
 
-def format_size(size):
-    """Format size in bytes to human readable format"""
-    for unit in ['B', 'KB', 'MB', 'GB']:
-        if size < 1024:
-            return f"{size:.2f} {unit}"
-        size /= 1024
-    return f"{size:.2f} GB"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+DATA_DIR = os.path.join(BASE_DIR, 'data')
+TEMPLATE_PATH = os.path.join(os.path.dirname(__file__), 'dashboard_template.html')
 
-def format_number(num):
-    """Format number with thousand separators"""
-    return "{:,}".format(int(num))
-
-def calculate_averages(results):
-    """Calculate average metrics across all pages"""
-    if not results:
-        return {}
-    
-    metrics = [
-        'word_count', 'image_count', 'js_files_count', 'css_files_count',
-        'internal_link_count', 'external_link_count', 'nofollow_link_count',
-        'empty_anchor_text_count', 'keyword_rich_anchor_text_count'
-    ]
-    
-    totals = {metric: 0 for metric in metrics}
-    max_values = {metric: 0 for metric in metrics}
-    
-    for result in results:
-        for metric in metrics:
-            value = int(result.get(metric, 0))
-            totals[metric] += value
-            if value > max_values[metric]:
-                max_values[metric] = value
-    
-    averages = {f'avg_{metric}': totals[metric] / len(results) for metric in metrics}
-    averages.update({f'max_{metric}': max_values[metric] for metric in metrics})
-    
-    return averages
-
-def status_badge(status_code):
-    """Return HTML badge for HTTP status code"""
-    code = int(status_code) if status_code else 0
-    if 200 <= code < 300:
-        return f'<span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">✓ {code}</span>'
-    elif 300 <= code < 400:
-        return f'<span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">↪ {code}</span>'
-    elif 400 <= code < 500:
-        return f'<span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">✗ {code}</span>'
-    elif 500 <= code < 600:
-        return f'<span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">⚠ {code}</span>'
-    else:
-        return f'<span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Active</span>'
 
 def load_results(json_path, csv_path):
-    """Load crawl results from JSON (primary source) or CSV (fallback if JSON unavailable)."""
-    # Load from JSON as the authoritative source
+    """Load crawl results from JSON (primary) or CSV (fallback)."""
     if os.path.exists(json_path):
         try:
             with open(json_path, 'r', encoding='utf-8') as json_file:
                 data = json.load(json_file)
                 if isinstance(data, list):
-                    return [row for row in data if isinstance(row, dict) and row.get('url')]
+                    return [row for row in data
+                            if isinstance(row, dict) and row.get('url')]
         except Exception as e:
             print(f"Warning: failed to load JSON results: {e}")
 
-    # Fall back to CSV only when JSON is unavailable or failed to load
     results = []
     if os.path.exists(csv_path):
         try:
@@ -82,507 +53,227 @@ def load_results(json_path, csv_path):
                         for key in ['h1_tags', 'h2_tags', 'link_texts']:
                             if isinstance(row.get(key), str):
                                 try:
-                                    row[key] = ast.literal_eval(row[key]) if row[key] else []
+                                    row[key] = (ast.literal_eval(row[key])
+                                                if row[key] else [])
                                 except Exception:
                                     row[key] = []
                         results.append(row)
         except Exception as e:
             print(f"Warning: failed to load CSV results: {e}")
-
     return results
 
-def update_html():
-    """Generate the HTML dashboard with crawl results"""
-    BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-    DATA_DIR = os.path.join(BASE_DIR, 'data')
-    json_path = os.path.join(DATA_DIR, 'results.json')
-    csv_path = os.path.join(DATA_DIR, 'results.csv')
 
-    results = load_results(json_path, csv_path)
+def _read_json(path, default):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return default
 
-    # Process data for visualization
-    domains = defaultdict(int)
-    content_types = defaultdict(int)
-    total_words = 0
-    total_images = 0
-    total_js_files = 0
-    total_css_files = 0
-    total_fonts = 0
-    total_videos = 0
-    total_audios = 0
-    total_internal_links = 0
-    total_external_links = 0
-    total_nofollow_links = 0
-    total_empty_anchors = 0
-    total_keyword_anchors = 0
-    depths = set()
 
-    for result in results:
-        domain = urlparse(result['url']).netloc
-        domains[domain] += 1
-        if 'content_type' in result:
-            content_type = result['content_type'].split(';')[0].strip()
-            content_types[content_type] += 1
+def _write_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=1)
+        f.write('\n')
 
-        # Count basic stats
-        total_words += int(result.get('word_count', 0))
-        total_images += int(result.get('image_count', 0))
-        depths.add(int(result.get('depth', 0)))
 
-        # Count resource stats
-        total_js_files += int(result.get('js_files_count', 0))
-        total_css_files += int(result.get('css_files_count', 0))
-        total_fonts += int(result.get('font_count', 0))
-        total_videos += int(result.get('video_count', 0))
-        total_audios += int(result.get('audio_count', 0))
+def _history_rows(base_dir):
+    """Parse data/history/crawl_history.csv -> list of dicts (oldest first)."""
+    path = os.path.join(base_dir, 'data', 'history', 'crawl_history.csv')
+    rows = []
+    if not os.path.exists(path):
+        return rows
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for line in f:
+            # timestamp,url,depth,max_pages,pages,status (url may contain ,)
+            m = re.match(r'^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}),(.*)$',
+                         line.strip())
+            if not m:
+                continue
+            ts, rest = m.group(1), m.group(2)
+            fields = rest.rsplit(',', 4)
+            if len(fields) != 5:
+                continue
+            url, depth, max_pages, pages, status = [x.strip() for x in fields]
+            rows.append({'timestamp': ts, 'url': url, 'depth': depth,
+                         'max_pages': max_pages, 'pages': pages,
+                         'status': status})
+    return rows
 
-        # Count link stats
-        total_internal_links += int(result.get('internal_link_count', 0))
-        total_external_links += int(result.get('external_link_count', 0))
-        total_nofollow_links += int(result.get('nofollow_link_count', 0))
-        total_empty_anchors += int(result.get('empty_anchor_text_count', 0))
-        total_keyword_anchors += int(result.get('keyword_rich_anchor_text_count', 0))
 
-    # Calculate averages
-    averages = calculate_averages(results)
+def _archive_timestamp(filename):
+    m = re.search(r'results_(\d{8})_(\d{6})\.json$', filename)
+    if not m:
+        return None
+    try:
+        return datetime.strptime(m.group(1) + m.group(2), '%Y%m%d%H%M%S')
+    except ValueError:
+        return None
 
-    # Write HTML content to project root index.html
-    INDEX_PATH = os.path.join(BASE_DIR, 'index.html')
-    with open(INDEX_PATH, 'w', encoding='utf-8') as html_file:
-        html_file.write(f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PagesXcrawler – Results Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .metric-card:hover {{
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-        }}
-        .description-text {{
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            cursor: pointer;
-        }}
-        .description-text.expanded {{
-            display: block;
-        }}
-        .chart-container {{
-            height: 300px;
-        }}
-        @media (max-width: 768px) {{
-            .chart-container {{
-                height: 200px;
-            }}
-        }}
-        .result-item {{ transition: background-color 0.15s; }}
-    </style>
-</head>
-<body class="bg-gray-50">
-    <div class="min-h-screen">
-        <!-- Header -->
-        <header class="bg-indigo-600 text-white shadow-lg">
-            <div class="container mx-auto px-4 py-6">
-                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div class="flex items-center">
-                        <i class="fas fa-spider text-2xl mr-3"></i>
-                        <h1 class="text-2xl font-bold">PagesXcrawler – Results Dashboard</h1>
-                    </div>
-                    <nav class="flex items-center gap-3 flex-wrap justify-center">
-                        <a href="scan.html" class="flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 rounded-lg text-sm font-medium transition"><i class="fas fa-satellite-dish"></i> Deep Scanner (IP/domain)</a>
-                        <a href="past_crawls.html"
-                           class="flex items-center gap-1 bg-indigo-500 hover:bg-indigo-400 px-3 py-1.5 rounded-lg text-sm font-medium transition">
-                            <i class="fas fa-history"></i> Past Crawls
-                        </a>
-                        <a href="https://github.com/unaveragetech/PagesXcrawler/issues/new"
-                           target="_blank"
-                           class="flex items-center gap-1 bg-indigo-500 hover:bg-indigo-400 px-3 py-1.5 rounded-lg text-sm font-medium transition">
-                            <i class="fas fa-plus"></i> New Crawl
-                        </a>
-                        <div class="relative">
-                            <input type="text" id="searchInput" placeholder="Search results…"
-                                   class="w-48 md:w-64 px-4 py-2 rounded-lg bg-indigo-500 text-white placeholder-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-300">
-                            <i class="fas fa-search absolute right-3 top-2.5 text-indigo-200"></i>
-                        </div>
-                    </nav>
-                </div>
-                <div class="mt-3 flex items-center text-sm">
-                    <span class="bg-indigo-500 px-3 py-1 rounded-full mr-2">Last Updated:</span>
-                    <span class="text-indigo-200">{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</span>
-                </div>
-            </div>
-        </header>
 
-        <!-- Main Content -->
-        <main class="container mx-auto px-4 py-8">
+def build_crawl_index(base_dir=BASE_DIR):
+    """Index every crawl: latest results.json + all data/archive/*.json.
 
-            <!-- Summary Cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-blue-100 text-blue-600">
-                            <i class="fas fa-file-alt"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Pages</p>
-                            <h3 class="text-xl font-bold">{format_number(len(results))}</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-green-100 text-green-600">
-                            <i class="fas fa-link"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Links</p>
-                            <h3 class="text-xl font-bold">{format_number(total_internal_links + total_external_links)}</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-purple-100 text-purple-600">
-                            <i class="fas fa-image"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Images</p>
-                            <h3 class="text-xl font-bold">{format_number(total_images)}</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-yellow-100 text-yellow-600">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">JS Files</p>
-                            <h3 class="text-xl font-bold">{format_number(total_js_files)}</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-pink-100 text-pink-600">
-                            <i class="fas fa-paint-brush"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">CSS Files</p>
-                            <h3 class="text-xl font-bold">{format_number(total_css_files)}</h3>
-                        </div>
-                    </div>
-                </div>
-                <div class="metric-card bg-white rounded-xl shadow-md p-4 transition-all duration-300">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 rounded-full bg-orange-100 text-orange-600">
-                            <i class="fas fa-film"></i>
-                        </div>
-                        <div>
-                            <p class="text-gray-500 text-xs">Media</p>
-                            <h3 class="text-xl font-bold">{format_number(total_videos + total_audios + total_fonts)}</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    Newest first.  Each entry: {file, path, label, target_url, crawled_at,
+    pages, latest}.  Empty archives (0 pages) are kept and labelled from the
+    crawl history so they are visible instead of silently missing.
+    """
+    data_dir = os.path.join(base_dir, 'data')
+    history = _history_rows(base_dir)
+    used_history = set()
+    entries = []
 
-            <!-- Charts Section -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <h2 class="text-lg font-semibold mb-4 text-gray-800">Links Distribution</h2>
-                    <div class="chart-container">
-                        <canvas id="linksChart"></canvas>
-                    </div>
-                </div>
-                <div class="bg-white rounded-xl shadow-md p-6">
-                    <h2 class="text-lg font-semibold mb-4 text-gray-800">Content Metrics (avg vs max per page)</h2>
-                    <div class="chart-container">
-                        <canvas id="contentChart"></canvas>
-                    </div>
-                </div>
-            </div>
+    def history_for(when):
+        """Nearest unused history row within 10 minutes of `when`."""
+        best, best_delta = None, None
+        for i, row in enumerate(history):
+            if i in used_history:
+                continue
+            try:
+                row_when = datetime.strptime(row['timestamp'],
+                                             '%Y-%m-%d %H:%M:%S')
+            except ValueError:
+                continue
+            delta = abs((row_when - when).total_seconds())
+            if delta <= 600 and (best_delta is None or delta < best_delta):
+                best, best_delta = i, delta
+        if best is not None:
+            used_history.add(best)
+            return history[best]
+        return None
 
-            <!-- Filter Controls -->
-            <div class="bg-white rounded-xl shadow-md p-6 mb-8">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-                    <h2 class="text-xl font-bold text-gray-800">Crawled Pages ({len(results)})</h2>
-                    <div class="flex flex-wrap gap-2">
-                        <select id="domainFilter" class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
-                            <option value="">All Domains</option>''')
+    def entry_for(path, rel_path, when_hint=None, latest=False):
+        pages = _read_json(path, [])
+        if not isinstance(pages, list):
+            pages = []
+        pages = [p for p in pages if isinstance(p, dict)]
+        target_url = pages[0].get('url') if pages else None
+        crawled_at = None
+        if pages:
+            stamps = [p.get('crawl_timestamp') for p in pages
+                      if p.get('crawl_timestamp')]
+            crawled_at = max(stamps) if stamps else None
+        when = when_hint
+        if crawled_at:
+            try:
+                when = datetime.fromisoformat(str(crawled_at))
+            except ValueError:
+                pass
+        hist = history_for(when) if when else None
+        if not target_url and hist:
+            target_url = hist['url']
+        if not crawled_at and when:
+            crawled_at = when.isoformat()
+        label = urlparse(target_url).netloc if target_url else os.path.basename(path)
+        return {
+            'file': os.path.basename(path),
+            'path': rel_path.replace(os.sep, '/'),
+            'label': label or os.path.basename(path),
+            'target_url': target_url,
+            'crawled_at': crawled_at,
+            'pages': len(pages),
+            'latest': latest,
+            '_sort': crawled_at or '',
+        }
 
-        # Add domain options
-        for domain in sorted(domains):
-            count = domains[domain]
-            html_file.write(f'<option value="{escape(domain)}">{escape(domain)} ({format_number(count)})</option>')
+    archive_paths = sorted(glob.glob(os.path.join(data_dir, 'archive',
+                                                 'results_*.json')))
+    for path in archive_paths:
+        entries.append(entry_for(
+            path, os.path.relpath(path, base_dir),
+            when_hint=_archive_timestamp(os.path.basename(path))))
 
-        html_file.write('''
-                        </select>
-                        <select id="depthFilter" class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-300">
-                            <option value="">All Depths</option>''')
+    latest_path = os.path.join(data_dir, 'results.json')
+    if os.path.exists(latest_path):
+        latest = entry_for(latest_path, 'data/results.json', latest=True)
+        # The crawl workflow archives a copy of the latest results; avoid
+        # listing the identical crawl twice.
+        duplicate = any(
+            e['pages'] == latest['pages']
+            and e['target_url'] == latest['target_url']
+            and (e['crawled_at'] or '')[:16] == (latest['crawled_at'] or '')[:16]
+            for e in entries)
+        if not duplicate:
+            entries.append(latest)
+        elif entries:
+            # Mark the archived copy as the latest instead.
+            newest = max(entries, key=lambda e: e['_sort'])
+            newest['latest'] = True
 
-        # Add depth options
-        for depth in sorted(depths):
-            html_file.write(f'<option value="{depth}">Depth {depth}</option>')
+    entries.sort(key=lambda e: e['_sort'], reverse=True)
+    for e in entries:
+        e.pop('_sort', None)
+    return entries
 
-        html_file.write('''
-                        </select>
-                        <button id="filterButton" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
-                            <i class="fas fa-filter mr-2"></i> Filter
-                        </button>
-                    </div>
-                </div>
 
-                <!-- Results List -->
-                <div id="resultsContainer" class="space-y-4">''')
+def build_scan_index(base_dir=BASE_DIR):
+    """Normalise data/scans/index.json (newest first, with repo-relative path).
 
-        # Add result items
-        for result in results:
-            raw_url = result.get('url', 'N/A')
-            url = escape(raw_url)
-            domain = escape(urlparse(raw_url).netloc)
-            depth = result.get('depth', 'N/A')
-            title = escape(result.get('title', '') or 'No Title')
-            word_count = int(result.get('word_count', 0))
-            image_count = int(result.get('image_count', 0))
-            js_count = int(result.get('js_files_count', 0))
-            css_count = int(result.get('css_files_count', 0))
-            internal_links = int(result.get('internal_link_count', 0))
-            external_links = int(result.get('external_link_count', 0))
-            url_length = int(result.get('url_length', len(raw_url)))
-            description = escape(result.get('meta_description', '') or '')
-            status_code = result.get('status_code', '')
-            badge = status_badge(status_code)
-            depth_label = f'Depth {depth}' if depth != 'N/A' else 'N/A'
+    Falls back to scanning data/scans/*.json, then data/scan.json, so the
+    dashboard still shows the latest scan if the index was never written.
+    """
+    data_dir = os.path.join(base_dir, 'data')
+    scans_dir = os.path.join(data_dir, 'scans')
+    index = _read_json(os.path.join(scans_dir, 'index.json'), [])
+    if not isinstance(index, list):
+        index = []
+    seen = {e.get('file') for e in index if isinstance(e, dict)}
 
-            html_file.write(f'''
-                    <div class="result-item border border-gray-200 rounded-lg p-4 hover:bg-gray-50" data-domain="{domain}" data-depth="{depth}">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-semibold text-indigo-600 flex-1 min-w-0 truncate">{title}</h3>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">{depth_label}</span>
-                                {badge}
-                            </div>
-                        </div>
-                        <a href="{url}" target="_blank" class="text-sm text-gray-500 block mb-2 truncate hover:text-indigo-600">{url}</a>
-                        <p class="text-gray-600 description-text text-sm mb-3">
-                            {description if description else '<span class="text-gray-400 italic">No description available</span>'}
-                        </p>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 text-xs">
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Words</div>
-                                <div class="font-semibold">{format_number(word_count)}</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Images</div>
-                                <div class="font-semibold">{format_number(image_count)}</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">JS</div>
-                                <div class="font-semibold">{format_number(js_count)}</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">CSS</div>
-                                <div class="font-semibold">{format_number(css_count)}</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Int. Links</div>
-                                <div class="font-semibold">{format_number(internal_links)}</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">Ext. Links</div>
-                                <div class="font-semibold">{format_number(external_links)}</div>
-                            </div>
-                            <div class="bg-gray-100 px-2 py-1 rounded text-center">
-                                <div class="text-gray-500">URL Len</div>
-                                <div class="font-semibold">{format_number(url_length)}</div>
-                            </div>
-                        </div>
-                    </div>''')
+    for path in sorted(glob.glob(os.path.join(scans_dir, '*.json'))):
+        name = os.path.basename(path)
+        if name == 'index.json' or name in seen:
+            continue
+        report = _read_json(path, {})
+        if not isinstance(report, dict) or not report.get('target'):
+            continue
+        index.append({
+            'target': report['target'].get('display') or report.get('input'),
+            'kind': report['target'].get('kind'),
+            'scanned_at': report.get('scanned_at'),
+            'file': name,
+            'blocked': report.get('blocked'),
+        })
+        seen.add(name)
 
-        html_file.write(f'''
-                </div>
+    if not index:
+        latest = _read_json(os.path.join(data_dir, 'scan.json'), {})
+        if isinstance(latest, dict) and latest.get('target'):
+            index.append({
+                'target': latest['target'].get('display') or latest.get('input'),
+                'kind': latest['target'].get('kind'),
+                'scanned_at': latest.get('scanned_at'),
+                'file': None,
+                'path': 'data/scan.json',
+                'blocked': latest.get('blocked'),
+            })
 
-                <div class="mt-4 text-sm text-gray-500" id="filterCount"></div>
-            </div>
-        </main>
+    for e in index:
+        if isinstance(e, dict) and e.get('file') and not e.get('path'):
+            e['path'] = 'data/scans/' + e['file']
+    index = [e for e in index if isinstance(e, dict)]
+    index.sort(key=lambda e: e.get('scanned_at') or '', reverse=True)
+    return index
 
-        <!-- Footer -->
-        <footer class="bg-gray-800 text-white py-8 mt-4">
-            <div class="container mx-auto px-4">
-                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-spider text-xl"></i>
-                            <span class="font-bold">PagesXcrawler</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1">Analyze and visualize web crawler results</p>
-                    </div>
-                    <div class="flex gap-4 items-center">
-                        <a href="past_crawls.html" class="text-gray-400 hover:text-white text-sm">
-                            <i class="fas fa-history mr-1"></i>Past Crawls
-                        </a>
-                        <a href="https://github.com/unaveragetech/PagesXcrawler" target="_blank" class="text-gray-400 hover:text-white">
-                            <i class="fab fa-github text-xl"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="border-t border-gray-700 mt-6 pt-6 text-sm text-gray-400">
-                    <p>© {datetime.now().year} PagesXcrawler. All rights reserved.</p>
-                </div>
-            </div>
-        </footer>
-    </div>
 
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        // Links Distribution Chart
-        const linksCtx = document.getElementById('linksChart').getContext('2d');
-        const linksChart = new Chart(linksCtx, {{
-            type: 'doughnut',
-            data: {{
-                labels: ['Internal Links', 'External Links', 'Nofollow Links', 'Empty Anchors', 'Keyword Anchors'],
-                datasets: [{{
-                    data: [
-                        {total_internal_links},
-                        {total_external_links},
-                        {total_nofollow_links},
-                        {total_empty_anchors},
-                        {total_keyword_anchors}
-                    ],
-                    backgroundColor: [
-                        '#4F46E5',
-                        '#10B981',
-                        '#F59E0B',
-                        '#EF4444',
-                        '#8B5CF6'
-                    ],
-                    borderWidth: 0
-                }}]
-            }},
-            options: {{
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {{
-                    legend: {{
-                        position: 'right',
-                    }},
-                    tooltip: {{
-                        callbacks: {{
-                            label: function(context) {{
-                                return `${{context.label}}: ${{context.raw.toLocaleString()}}`;
-                            }}
-                        }}
-                    }}
-                }}
-            }}
-        }});
+def update_html(base_dir=BASE_DIR):
+    """Write both indexes and the dynamic dashboard shell to index.html."""
+    data_dir = os.path.join(base_dir, 'data')
+    crawl_index = build_crawl_index(base_dir)
+    scan_index = build_scan_index(base_dir)
+    _write_json(os.path.join(data_dir, 'crawls', 'index.json'), crawl_index)
+    if scan_index:
+        _write_json(os.path.join(data_dir, 'scans', 'index.json'), scan_index)
 
-        // Content Metrics Chart
-        const contentCtx = document.getElementById('contentChart').getContext('2d');
-        const contentChart = new Chart(contentCtx, {{
-            type: 'bar',
-            data: {{
-                labels: ['Words', 'Images', 'JS Files', 'CSS Files'],
-                datasets: [{{
-                    label: 'Average per Page',
-                    data: [
-                        {averages.get('avg_word_count', 0):.0f},
-                        {averages.get('avg_image_count', 0):.0f},
-                        {averages.get('avg_js_files_count', 0):.0f},
-                        {averages.get('avg_css_files_count', 0):.0f}
-                    ],
-                    backgroundColor: '#4F46E5',
-                    borderRadius: 4
-                }}, {{
-                    label: 'Maximum',
-                    data: [
-                        {averages.get('max_word_count', 0)},
-                        {averages.get('max_image_count', 0)},
-                        {averages.get('max_js_files_count', 0)},
-                        {averages.get('max_css_files_count', 0)}
-                    ],
-                    backgroundColor: '#8B5CF6',
-                    borderRadius: 4
-                }}]
-            }},
-            options: {{
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {{
-                    y: {{
-                        beginAtZero: true,
-                        ticks: {{
-                            callback: function(value) {{
-                                return value.toLocaleString();
-                            }}
-                        }}
-                    }}
-                }},
-                plugins: {{
-                    tooltip: {{
-                        callbacks: {{
-                            label: function(context) {{
-                                return `${{context.dataset.label}}: ${{context.raw.toLocaleString()}}`;
-                            }}
-                        }}
-                    }}
-                }}
-            }}
-        }});
+    with open(TEMPLATE_PATH, encoding='utf-8') as f:
+        html = f.read()
+    index_path = os.path.join(base_dir, 'index.html')
+    with open(index_path, 'w', encoding='utf-8') as f:
+        f.write(html)
+    print(f"Dashboard written: {len(scan_index)} scan(s), "
+          f"{len(crawl_index)} crawl(s) indexed.")
+    return {'scans': scan_index, 'crawls': crawl_index}
 
-        // Filter functionality
-        function filterResults() {{
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-            const domainFilter = document.getElementById('domainFilter').value;
-            const depthFilter = document.getElementById('depthFilter').value;
-            const items = document.querySelectorAll('.result-item');
-            let visible = 0;
 
-            items.forEach(item => {{
-                const textContent = item.textContent.toLowerCase();
-                const domain = item.getAttribute('data-domain');
-                const depth = item.getAttribute('data-depth');
-
-                const matchesSearch = searchTerm === '' || textContent.includes(searchTerm);
-                const matchesDomain = domainFilter === '' || domain === domainFilter;
-                const matchesDepth = depthFilter === '' || depth === depthFilter;
-
-                if (matchesSearch && matchesDomain && matchesDepth) {{
-                    item.style.display = 'block';
-                    visible++;
-                }} else {{
-                    item.style.display = 'none';
-                }}
-            }});
-
-            const countEl = document.getElementById('filterCount');
-            if (countEl) {{
-                countEl.textContent = visible < items.length
-                    ? `Showing ${{visible}} of ${{items.length}} pages`
-                    : '';
-            }}
-        }}
-
-        document.getElementById('searchInput').addEventListener('input', filterResults);
-        document.getElementById('filterButton').addEventListener('click', filterResults);
-        document.getElementById('domainFilter').addEventListener('change', filterResults);
-        document.getElementById('depthFilter').addEventListener('change', filterResults);
-
-        // Toggle description text expansion on click
-        document.querySelectorAll('.description-text').forEach(el => {{
-            el.addEventListener('click', function() {{
-                this.classList.toggle('expanded');
-            }});
-        }});
-    </script>
-</body>
-</html>''')
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     update_html()

@@ -161,11 +161,14 @@ jobs:
         pages_crawled=$(wc -l < data/results.csv)
         echo "$timestamp,${{ env.URL }},${{ env.DEPTH }},${{ env.MAX_PAGES }},$pages_crawled,completed" >> data/history/crawl_history.csv
 
+    - name: Regenerate dynamic dashboard + indexes
+      run: python scripts/update_html.py
+
     - name: Commit and push results
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add data/* visualizations/* index.html past_crawls.html
+        git add data visualizations index.html past_crawls.html
         git commit -m "🔄 Update crawl data [run #${{ github.run_id }}]"
         git push
 
@@ -213,11 +216,13 @@ jobs:
         fi
     - name: Run deep scanner (stdlib only, public targets)
       run: python scanner.py "$TARGET"
+    - name: Regenerate dynamic dashboard + indexes
+      run: python scripts/update_html.py
     - name: Commit scan report
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add data/scan.json data/scans/ scan.html
+        git add data/scan.json data/scans/ data/crawls/ index.html scan.html
         git commit -m "Scan report: $TARGET [run #${{ github.run_id }}]" || echo "nothing to commit"
         git push
     - name: Comment detailed report, verify, then close issue

@@ -1,0 +1,83 @@
+[
+ {
+  "file": "results_20261217_060708.json",
+  "path": "data/archive/results_20261217_060708.json",
+  "label": "Minewind.com",
+  "target_url": "https://Minewind.com",
+  "crawled_at": "2026-12-17T06:07:07.325353",
+  "pages": 12,
+  "latest": true
+ },
+ {
+  "file": "results_20261102_205935.json",
+  "path": "data/archive/results_20261102_205935.json",
+  "label": "193.143.1.142",
+  "target_url": "https://193.143.1.142/",
+  "crawled_at": "2026-11-02T20:59:35",
+  "pages": 0,
+  "latest": false
+ },
+ {
+  "file": "results_20260809_135152.json",
+  "path": "data/archive/results_20260809_135152.json",
+  "label": "tokenbroker.hopto.org",
+  "target_url": "https://tokenbroker.hopto.org",
+  "crawled_at": "2026-08-09T13:51:52",
+  "pages": 0,
+  "latest": false
+ },
+ {
+  "file": "results_20260714_183238.json",
+  "path": "data/archive/results_20260714_183238.json",
+  "label": "2000.shodan.io",
+  "target_url": "https://2000.shodan.io/#/",
+  "crawled_at": "2026-07-14T18:32:36.257651",
+  "pages": 1,
+  "latest": false
+ },
+ {
+  "file": "results_20260305_195319.json",
+  "path": "data/archive/results_20260305_195319.json",
+  "label": "www.walmart.com",
+  "target_url": "https://www.walmart.com/ip/Wireless-Bluetooth-Over-Ear-Headphones-with-Deep-Bass-65H-Playtime-6-EQ-Modes-for-All-Devices/16270756843",
+  "crawled_at": "2026-03-05T19:53:16.499722",
+  "pages": 32,
+  "latest": false
+ },
+ {
+  "file": "results_20260305_185427.json",
+  "path": "data/archive/results_20260305_185427.json",
+  "label": "ddosecrets.com",
+  "target_url": "https://ddosecrets.com",
+  "crawled_at": "2026-03-05T18:54:27",
+  "pages": 0,
+  "latest": false
+ },
+ {
+  "file": "results_20260202_085612.json",
+  "path": "data/archive/results_20260202_085612.json",
+  "label": "ddosecrets.com",
+  "target_url": "https://ddosecrets.com",
+  "crawled_at": "2026-02-02T08:56:12",
+  "pages": 0,
+  "latest": false
+ },
+ {
+  "file": "results_20260202_084125.json",
+  "path": "data/archive/results_20260202_084125.json",
+  "label": "ddosecrets.com",
+  "target_url": "https://ddosecrets.com",
+  "crawled_at": "2026-02-02T08:41:25",
+  "pages": 0,
+  "latest": false
+ },
+ {
+  "file": "results_20250617_094749.json",
+  "path": "data/archive/results_20250617_094749.json",
+  "label": "ddosecrets.com",
+  "target_url": "https://ddosecrets.com",
+  "crawled_at": "2025-06-17T09:47:47.135243",
+  "pages": 50,
+  "latest": false
+ }
+]
