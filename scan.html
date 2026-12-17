@@ -109,9 +109,9 @@ function render(r){
  $("#app").innerHTML=h;
 }
 const q=new URLSearchParams(location.search).get("file");
-fetch(q?("data/scans/"+q):"data/scan.json",{cache:"no-store"}).then(r=>r.json()).then(render)
+fetch((q?("data/scans/"+q):"data/scan.json")+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(render)
  .catch(e=>{$("#app").innerHTML=`<section class="card"><h2>No scan yet</h2><p class="sub">Submit a target above — the first report will appear here. (${esc(e.message)})</p></section>`;});
-fetch("data/scans/index.json",{cache:"no-store"}).then(r=>r.json()).then(idx=>{
+fetch("data/scans/index.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(idx=>{
  if(!idx.length)return;const el=document.createElement("section");el.className="card";
  el.innerHTML=`<h2>Past scans</h2><table>${idx.map(i=>`<tr><td><a href="scan.html?file=${encodeURIComponent(i.file)}">${esc(i.target)}</a></td><td>${esc(i.kind)}</td><td>${esc(i.scanned_at)}</td></tr>`).join("")}</table>`;
  $("#app").appendChild(el);}).catch(()=>{});

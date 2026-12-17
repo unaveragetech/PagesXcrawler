@@ -173,7 +173,7 @@ jobs:
       if: env.ISSUE_NUMBER != '0'
       run: |
         pages_crawled=$(wc -l < data/results.csv)
-        summary="✅ Crawl completed!\n\n**Results**:\n- Pages Crawled: $pages_crawled\n- Depth: ${{ env.DEPTH }}\n- Max Pages: ${{ env.MAX_PAGES }}\n\n🔗 [Dashboard](https://${{ github.repository_owner }}.github.io/${{ github.repository_name }}/)\n📄 [CSV](https://github.com/${{ github.repository }}/blob/main/data/results.csv)\n🧾 [PDF](https://github.com/${{ github.repository }}/blob/main/visualizations/report_${{ github.run_id }}.pdf)\n\n_Completed at: $(date)_"
+        summary="✅ Crawl completed!\n\n**Results**:\n- Pages Crawled: $pages_crawled\n- Depth: ${{ env.DEPTH }}\n- Max Pages: ${{ env.MAX_PAGES }}\n\n🔗 [Dashboard](https://unaveragetech.github.io/PagesXcrawler/)\n📄 [CSV](https://github.com/${{ github.repository }}/blob/main/data/results.csv)\n🧾 [PDF](https://github.com/${{ github.repository }}/blob/main/visualizations/report_${{ github.run_id }}.pdf)\n\n_Completed at: $(date)_"
 
         curl -X POST \
           -H "Authorization: token ${{ secrets.MY_PAT }}" \
@@ -220,12 +220,29 @@ jobs:
         git add data/scan.json data/scans/ scan.html
         git commit -m "Scan report: $TARGET [run #${{ github.run_id }}]" || echo "nothing to commit"
         git push
-    - name: Comment + close issue
+    - name: Comment detailed report, verify, then close issue
       if: env.ISSUE_NUMBER != '0'
+      env:
+        GH_TOKEN: ${{ secrets.MY_PAT }}
       run: |
-        summary=$(python -c "import json;r=json.load(open('data/scan.json'));print('Scan complete: **'+r['target']['host']+'** ('+r['target']['kind']+')\n\n- IPs: '+', '.join(r.get('resolved_ips') or [])+'\n- Sections: '+', '.join(k+'='+str(v.get('status')) for k,v in r['sections'].items())+'\n- Conflicts: '+str(len(r.get('conflicts') or []))+'\n\nFull report: https://${{ github.repository_owner }}.github.io/${{ github.repository_name }}/scan.html')")
-        curl -s -X POST -H "Authorization: token ${{ secrets.MY_PAT }}" -H "Accept: application/vnd.github.v3+json" \
+        set -euo pipefail
+        python scripts/scan_comment.py data/scan.json data/scans/index.json > /tmp/scan-comment.md
+        echo "--- comment preview ---"; cat /tmp/scan-comment.md
+        # Post comment; fail the job (and do NOT close) unless GitHub returns 201 with an id.
+        payload=$(python -c "import json;print(json.dumps({'body':open('/tmp/scan-comment.md').read()}))")
+        http=$(curl -sS -o /tmp/comment-resp.json -w '%{http_code}' -X POST \
+          -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github.v3+json" \
           "https://api.github.com/repos/${{ github.repository }}/issues/${{ env.ISSUE_NUMBER }}/comments" \
-          -d "$(python -c "import json,sys;print(json.dumps({'body':sys.argv[1]}))" "$summary")"
-        curl -s -X PATCH -H "Authorization: token ${{ secrets.MY_PAT }}" \
-          "https://api.github.com/repos/${{ github.repository }}/issues/${{ env.ISSUE_NUMBER }}" -d '{"state":"closed"}'
+          -d "$payload")
+        echo "comment POST http=$http"; cat /tmp/comment-resp.json
+        test "$http" = "201"
+        cid=$(python -c "import json;print(json.load(open('/tmp/comment-resp.json')).get('id') or '')")
+        test -n "$cid"
+        echo "comment verified id=$cid"
+        # Only now close.
+        http=$(curl -sS -o /tmp/close-resp.json -w '%{http_code}' -X PATCH \
+          -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github.v3+json" \
+          "https://api.github.com/repos/${{ github.repository }}/issues/${{ env.ISSUE_NUMBER }}" \
+          -d '{"state":"closed"}')
+        echo "close PATCH http=$http"
+        test "$http" = "200"
