@@ -98,10 +98,10 @@ function render(r){
    <h3>Resolving sample</h3>${kv(ct.subdomains_resolving_sample)}`);
  const em=d("email_security");
  if(em.verdict)h+=section("Email security",S.email_security,
-  `<p>SPF <b class="${em.verdict.spf?"ok":"bad"}">${em.verdict.spf}</b> · DMARC <b class="${em.verdict.dmarc?"ok":"bad"}">${em.verdict.dmarc}</b> · DKIM selector found <b>${em.verdict.dkim_any_selector}</b></p>${kv({mx:em.mx,spf:em.spf,dmarc:em.dmarc,dkim:em.dkim_selectors_found,mta_sts:em.mta_sts,tls_rpt:em.tls_rpt})}`);
+  `<p>SPF <b class="${em.verdict.spf?"ok":"bad"}">${em.verdict.spf}</b> · DMARC <b class="${em.verdict.dmarc?"ok":"bad"}">${em.verdict.dmarc}</b> · DKIM selector found <b>${em.verdict.dkim_any_selector}</b></p>${em.dmarc_issue?`<p class="bad">${esc(em.dmarc_issue)}</p>`:""}${em.dkim_note?`<p class="bad">${esc(em.dkim_note)}</p>`:""}${kv({mx:em.mx,spf:em.spf,dmarc:em.dmarc,dkim:em.dkim_selectors_found,dkim_empty_or_revoked:em.dkim_empty_or_revoked,mta_sts:em.mta_sts,tls_rpt:em.tls_rpt})}`);
  const bl=d("blocklists");
  if(bl.results)h+=section("DNS blocklists",S.blocklists,
-  `<table>${bl.results.map(x=>`<tr><th>${esc(x.list)}</th><td class="${x.listed?"bad":"ok"}">${x.listed?"LISTED "+esc(x.codes.join(",")):"not listed"}</td></tr>`).join("")}</table>`);
+  `<table>${bl.results.map(x=>`<tr><th>${esc(x.list)}</th><td class="${x.listed?"bad":x.status==="inconclusive"?"":"ok"}">${x.listed?"LISTED "+esc(x.codes.join(",")):x.status==="inconclusive"?"inconclusive — "+esc(x.note||x.codes.join(",")):"not listed"}</td></tr>`).join("")}</table>`);
  h+=section("Reachability (IPv4/IPv6)",S.reachability,kv(d("reachability")));
  h+=section("Reputation & archive",S.reputation_archive,`<pre>${esc(JSON.stringify(d("reputation_archive"),null,2))}</pre>`);
  h+=`<section class="card"><h2>Raw JSON</h2><p><a href="data/scan.json">data/scan.json</a></p>

@@ -458,22 +458,61 @@ def email_section(domain, dns_data):
                 dns_data["records"].get("TXT", {}).get("cloudflare", {})
                 .get("answers", [])] if dns_data else txt(domain)
     spf = [t for t in root_txt if t.lower().startswith("v=spf1")]
-    dmarc = txt(f"_dmarc.{domain}")
+    dmarc_all = txt(f"_dmarc.{domain}")
+    dmarc = [t for t in dmarc_all if t.lower().startswith("v=dmarc1")]
+    # RFC 7489 §6.6.3: more than one DMARC record => receivers ignore the
+    # policy entirely, so duplicates are invalid, not "extra valid".
+    dmarc_issue = (f"multiple DMARC records ({len(dmarc)}) — invalid per "
+                   "RFC 7489, receivers ignore the policy"
+                   if len(dmarc) > 1 else None)
+    def dkim_key(record):
+        for part in record.split(";"):
+            part = part.strip()
+            if part.lower().startswith("p="):
+                return part[2:].strip()
+        return None
+    def dkim_hit(vals):
+        return [v for v in vals
+                if "v=dkim1" in v.lower() or dkim_key(v) is not None]
     selectors = ["default","google","selector1","selector2","k1","mail","dkim","s1","s2"]
-    dkim = {}
-    with concurrent.futures.ThreadPoolExecutor(9) as ex:
-        for sel, vals in zip(selectors, ex.map(
-                lambda s: txt(f"{s}._domainkey.{domain}"), selectors)):
-            hit = [v for v in vals if "v=dkim1" in v.lower() or "p=" in v]
-            if hit: dkim[sel] = hit[0][:160]
+    # Wildcard probe: a random selector cannot have a real key, so any
+    # DKIM-looking answer for it proves a wildcard *._domainkey record and
+    # every "found" selector is just that wildcard answering.
+    import secrets as _secrets
+    probe_sel = f"pxc-probe-{_secrets.token_hex(6)}"
+    dkim, dkim_empty = {}, {}
+    with concurrent.futures.ThreadPoolExecutor(10) as ex:
+        futs = list(ex.map(lambda s: txt(f"{s}._domainkey.{domain}"),
+                           selectors + [probe_sel]))
+    wildcard_hit = dkim_hit(futs[-1])
+    dkim_wildcard = bool(wildcard_hit)
+    for sel, vals in zip(selectors, futs[:-1]):
+        for v in dkim_hit(vals):
+            if dkim_key(v):  # empty p= = revoked / no key, not a selector
+                dkim[sel] = v[:160]
+            else:
+                dkim_empty[sel] = v[:160]
+    if dkim_wildcard:
+        dkim, dkim_empty = {}, {}
     mta = txt(f"_mta-sts.{domain}")
     tlsrpt = txt(f"_smtp._tls.{domain}")
     mx = [a["data"] for a in dns_data["records"].get("MX", {})
           .get("cloudflare", {}).get("answers", [])] if dns_data else []
     return sec.done({"mx": mx, "spf": spf, "dmarc": dmarc,
-                     "dkim_selectors_found": dkim, "mta_sts": mta,
+                     "dmarc_valid": len(dmarc) == 1,
+                     "dmarc_issue": dmarc_issue,
+                     "dkim_selectors_found": dkim,
+                     "dkim_empty_or_revoked": dkim_empty,
+                     "dkim_wildcard": dkim_wildcard,
+                     "dkim_wildcard_record": (wildcard_hit[0][:160]
+                                              if wildcard_hit else None),
+                     "dkim_note": ("wildcard *._domainkey record answers "
+                                   "every selector — no real DKIM selector "
+                                   "found" if dkim_wildcard else None),
+                     "mta_sts": mta,
                      "tls_rpt": tlsrpt,
-                     "verdict": {"spf": bool(spf), "dmarc": bool(dmarc),
+                     "verdict": {"spf": bool(spf),
+                                 "dmarc": len(dmarc) == 1,
                                  "dkim_any_selector": bool(dkim)}})
 
 # ------------------------------------------------------------ blocklists ---
@@ -487,12 +526,51 @@ def blocklist_section(ip):
     def check(bl):
         q = doh_query(f"{rev}.{bl}", "A", 0)
         ans = [a["data"] for a in q.get("answers", [])]
-        return {"list": bl, "listed": bool(ans), "codes": ans,
+        status, note = interpret_dnsbl(ans, q.get("error"))
+        return {"list": bl, "listed": status == "listed",
+                "status": status, "codes": ans, "note": note,
                 "error": q.get("error")}
     with concurrent.futures.ThreadPoolExecutor(5) as ex:
         res = list(ex.map(check, DNSBL))
     return sec.done({"ip": ip, "results": res,
-                     "listed_on": [r["list"] for r in res if r["listed"]]})
+                     "listed_on": [r["list"] for r in res if r["listed"]],
+                     "inconclusive_on": [r["list"] for r in res
+                                         if r["status"] == "inconclusive"]})
+
+def interpret_dnsbl(codes, error=None):
+    """DNSBL return-code semantics.
+
+    A listing is a 127.0.0.0/8 code EXCEPT 127.255.255.0/24, which
+    Spamhaus/CBL (and mirrors) use for query errors: .252 typing error,
+    .253 query via public/open resolver, .254 query blocked / excessive
+    queries, .255 other error. Those mean "no answer", never "listed".
+    Non-127 answers are not valid DNSBL codes either.
+    """
+    if error:
+        return "inconclusive", f"query failed: {error}"
+    listing, errors, other = [], [], []
+    for c in codes:
+        try:
+            octets = [int(x) for x in str(c).split(".")]
+            assert len(octets) == 4 and all(0 <= x <= 255 for x in octets)
+        except (ValueError, AssertionError):
+            other.append(c); continue
+        if octets[:3] == [127, 255, 255]:
+            errors.append(c)
+        elif octets[0] == 127:
+            listing.append(c)
+        else:
+            other.append(c)
+    if listing:
+        return "listed", None
+    if errors:
+        return ("inconclusive",
+                "DNSBL returned error code(s) " + ", ".join(errors) +
+                " (127.255.255.0/24 = query blocked/error, not a listing)")
+    if other:
+        return ("inconclusive",
+                "unexpected non-DNSBL answer(s): " + ", ".join(map(str, other)))
+    return "not_listed", None
 
 # ------------------------------------------------------------- reputation --
 def reputation_section(target):

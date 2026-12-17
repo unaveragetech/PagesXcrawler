@@ -78,5 +78,82 @@ class MockedScan(unittest.TestCase):
         self.assertEqual(r["sections"]["ip_intelligence"]["data"]["asn"], 15133)
         json.dumps(r)  # fully serializable
 
+class DnsblCodes(unittest.TestCase):
+    def test_error_codes_inconclusive_not_listed(self):
+        for code in ("127.255.255.252", "127.255.255.253",
+                     "127.255.255.254", "127.255.255.255"):
+            status, note = scanner.interpret_dnsbl([code])
+            self.assertEqual(status, "inconclusive", code)
+            self.assertIn("not a listing", note)
+    def test_real_listing_codes(self):
+        for code in ("127.0.0.2", "127.0.0.4", "127.0.1.2"):
+            self.assertEqual(scanner.interpret_dnsbl([code])[0], "listed")
+    def test_listing_wins_over_error_code(self):
+        self.assertEqual(scanner.interpret_dnsbl(
+            ["127.255.255.254", "127.0.0.2"])[0], "listed")
+    def test_empty_and_garbage(self):
+        self.assertEqual(scanner.interpret_dnsbl([])[0], "not_listed")
+        self.assertEqual(scanner.interpret_dnsbl(["203.0.113.9"])[0],
+                         "inconclusive")
+        self.assertEqual(scanner.interpret_dnsbl([], "timeout")[0],
+                         "inconclusive")
+    def test_section_reports_inconclusive(self):
+        def fake_doh(name, rtype, resolver=0):
+            code = "127.255.255.254" if "spamhaus" in name or \
+                "abuseat" in name else None
+            return {"answers": [{"data": code}] if code else [],
+                    "error": None}
+        with mock.patch.object(scanner, "doh_query", side_effect=fake_doh):
+            data = scanner.blocklist_section("104.21.68.27")["data"]
+        self.assertEqual(data["listed_on"], [])
+        self.assertEqual(sorted(data["inconclusive_on"]),
+                         ["cbl.abuseat.org", "zen.spamhaus.org"])
+
+class EmailSecurity(unittest.TestCase):
+    def run_email(self, txt_map):
+        def fake_doh(name, rtype, resolver=0):
+            vals = txt_map(name)
+            return {"answers": [{"data": f'"{v}"'} for v in vals],
+                    "error": None}
+        dns = {"records": {"TXT": {"cloudflare": {"answers": [
+            {"data": '"v=spf1 -all"'}]}}, "MX": {"cloudflare": {"answers": []}}}}
+        with mock.patch.object(scanner, "doh_query", side_effect=fake_doh):
+            return scanner.email_section("example.com", dns)["data"]
+    def test_dkim_wildcard_not_found(self):
+        # every selector incl. the random probe answers v=DKIM1; p=
+        data = self.run_email(lambda n: ["v=DKIM1; p="]
+                              if "_domainkey" in n else
+                              ["v=DMARC1; p=reject"] if "_dmarc" in n else [])
+        self.assertTrue(data["dkim_wildcard"])
+        self.assertEqual(data["dkim_selectors_found"], {})
+        self.assertFalse(data["verdict"]["dkim_any_selector"])
+    def test_dkim_real_selector_and_empty_revoked(self):
+        def txt_map(n):
+            if n.startswith("google._domainkey"):
+                return ["v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3"]
+            if n.startswith("default._domainkey"):
+                return ["v=DKIM1; p="]
+            if "_dmarc" in n:
+                return ["v=DMARC1; p=reject"]
+            return []
+        data = self.run_email(txt_map)
+        self.assertFalse(data["dkim_wildcard"])
+        self.assertIn("google", data["dkim_selectors_found"])
+        self.assertIn("default", data["dkim_empty_or_revoked"])
+        self.assertTrue(data["verdict"]["dkim_any_selector"])
+    def test_duplicate_dmarc_invalid(self):
+        data = self.run_email(lambda n: ["v=DMARC1; p=reject",
+                                         "v=DMARC1; p=none"]
+                              if "_dmarc" in n else [])
+        self.assertFalse(data["dmarc_valid"])
+        self.assertFalse(data["verdict"]["dmarc"])
+        self.assertIn("multiple DMARC", data["dmarc_issue"])
+    def test_single_dmarc_valid(self):
+        data = self.run_email(lambda n: ["v=DMARC1; p=reject"]
+                              if "_dmarc" in n else [])
+        self.assertTrue(data["dmarc_valid"])
+        self.assertIsNone(data["dmarc_issue"])
+        self.assertTrue(data["verdict"]["dmarc"])
+
 if __name__ == "__main__":
     unittest.main()
