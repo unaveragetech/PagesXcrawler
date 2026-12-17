@@ -254,7 +254,14 @@ def tls_section(host, ip, port=443):
         with socket.create_connection((ip, port), timeout=TIMEOUT) as sock:
             with ctx.wrap_socket(sock, server_hostname=host) as ss:
                 der = ss.getpeercert(binary_form=True)
-                cert = ss.getpeercert()
+                cert = {}
+                if der:  # CERT_NONE gives no dict; decode DER via stdlib
+                    import tempfile
+                    with tempfile.NamedTemporaryFile(suffix=".pem", delete=False) as tf:
+                        tf.write(ssl.DER_cert_to_PEM_cert(der).encode()); pem = tf.name
+                    try: cert = ssl._ssl._test_decode_cert(pem)
+                    except Exception: cert = {}
+                    os.unlink(pem)
                 proto, cipher = ss.version(), ss.cipher()
                 alpn = ss.selected_alpn_protocol()
         # verified handshake separately (hostname + chain)
@@ -405,9 +412,20 @@ def port_section(ip, extra_port=None):
 def ct_section(domain):
     sec = Section("certificate_transparency", "crt.sh")
     data, err, _ = http_json(
-        f"https://crt.sh/?q=%25.{quote(domain)}&output=json", timeout=20)
+        f"https://crt.sh/?q=%25.{quote(domain)}&output=json", timeout=25)
     if err or not isinstance(data, list):
-        return sec.done(None, "error", err or "unexpected response")
+        # fallback source: Cert Spotter (keyless, rate-limited)
+        cs, e2, _ = http_json("https://api.certspotter.com/v1/issuances"
+            f"?domain={quote(domain)}&include_subdomains=true&expand=dns_names",
+            timeout=15)
+        if isinstance(cs, list) and cs:
+            data = [{"name_value": "\n".join(c.get("dns_names", [])),
+                     "issuer_name": (c.get("issuer") or {}).get("name", "?"),
+                     "not_after": c.get("not_after")} for c in cs]
+            sec.source = "crt.sh (timed out) -> Cert Spotter fallback"
+        else:
+            return sec.done(None, "error",
+                            f"crt.sh: {err}; certspotter: {e2}")
     names, issuers, latest = set(), {}, None
     for c in data:
         for n in str(c.get("name_value", "")).split("\n"):
