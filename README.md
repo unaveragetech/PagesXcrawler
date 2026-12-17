@@ -237,3 +237,44 @@ The dashboard supports:
 
 Open a [GitHub Issue](https://github.com/unaveragetech/PagesXcrawler/issues/new) – the same channel you use to start a crawl!
 
+
+---
+
+## 🔎 Deep Scanner — any IP or domain
+
+Submit an issue titled **`scan: TARGET`** where TARGET is a domain
+(`example.com`), an IP (`1.1.1.1`, `2606:4700:4700::1111`), a URL, or
+`host:port`. Or use the search box on the
+[scanner page](https://unaveragetech.github.io/PagesXcrawler/scan.html), or
+Actions → Web Crawler → mode `scan`.
+
+The scanner (`scanner.py`, stdlib only) gathers, with every source labelled
+and failures recorded rather than fatal:
+
+- **DNS** — A/AAAA/CNAME/MX/NS/TXT/SOA/CAA/SRV/HTTPS/DS/DNSKEY via
+  Cloudflare **and** Google DNS-over-HTTPS, cross-checked; disagreements are
+  listed as conflicts. DNSSEC presence + AD flag.
+- **Registration** — RDAP (registrar/entities, status, dates, nameservers;
+  for IPs: allocation range, org, country).
+- **IP intelligence** — ip-api.com + ipwho.is (geo/ISP/ASN, conflicts shown)
+  + PeeringDB network profile; reverse DNS (PTR).
+- **TLS** — protocol/cipher/ALPN, subject/issuer, SANs, expiry countdown,
+  SHA-256 fingerprint, chain verification result.
+- **HTTP/HTTPS** — both schemes, redirect chain hop-by-hop, headers,
+  security-header checklist, cookies sample, title/meta/generator, tech
+  hints, robots.txt / sitemap.xml / security.txt.
+- **Ports** — TCP-connect check of 20 common ports (banner read on greeting
+  ports only; no exploitation), IPv4/IPv6 reachability timing.
+- **Certificate transparency** — crt.sh certificates, issuers, subdomains
+  and which of them resolve.
+- **Email security** — MX, SPF, DMARC, DKIM selector probe, MTA-STS, TLS-RPT.
+- **Reputation** — 5 DNS blocklists, Wayback Machine snapshot, URLScan
+  recent scans.
+
+Results land in `data/scan.json` (+ timestamped history in `data/scans/`)
+and render in detail on `scan.html`. **Public targets only**: private,
+reserved, loopback and link-local addresses — including domains resolving
+only to them — are refused (`--allow-private` exists for local use and is
+never set in Actions).
+
+Local use: `python scanner.py example.com` · `python scanner.py 1.1.1.1 --quick`

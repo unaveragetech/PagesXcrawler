@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PagesXcrawler — Deep Scanner</title>
+<style>
+:root{--bg:#0b1020;--card:#141b33;--ink:#e8ecf8;--mut:#93a0c2;--acc:#6ea8fe;--ok:#3fb68b;--warn:#e0a83e;--bad:#e05d5d;--line:#26305a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:28px 20px;background:linear-gradient(120deg,#1b2450,#123)}
+.wrap{max-width:1180px;margin:auto;padding:20px}
+h1{margin:0 0 6px}h2{margin:0 0 10px;font-size:1.15rem}h3{margin:14px 0 6px;font-size:.95rem;color:var(--acc)}
+.sub{color:var(--mut)}a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-size:1.5rem;display:block}.stat span{color:var(--mut);font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word}
+th{color:var(--mut)}code{background:#0d1430;padding:1px 6px;border-radius:6px;word-break:break-all}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.78rem;border:1px solid var(--line)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+input,button{font-size:1rem;padding:12px 14px;border-radius:10px;border:1px solid var(--line)}
+input{flex:1;min-width:220px;background:#0d1430;color:var(--ink)}
+button{background:var(--acc);color:#04122e;font-weight:700;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}.src{color:var(--mut);font-size:.82rem}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.82rem}
+.bar{height:10px;background:#0d1430;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+</style></head><body>
+<header><div class="wrap" style="padding:0">
+<h1>🔎 PagesXcrawler Deep Scanner</h1>
+<p class="sub">Any IP or domain — DNS (two resolvers, cross-checked), RDAP, TLS, HTTP, ports,
+certificate transparency, email security, blocklists, geolocation/ASN from multiple sources.
+Conflicts between sources are shown, not hidden. <a href="index.html">← Crawl dashboard</a> ·
+<a href="past_crawls.html">Past crawls</a></p>
+<div class="row">
+<input id="target" placeholder="example.com · 1.1.1.1 · https://site/path · host:8443 · 2606:4700:4700::1111">
+<button id="go">Scan via GitHub Issue →</button>
+<button id="crawl" style="background:#26305a;color:var(--ink)">Crawl instead</button>
+</div>
+<p class="src">Submitting opens a pre-filled GitHub Issue (<code>scan: TARGET</code>). The Action runs the
+scanner, commits the report, and this page shows it. Public targets only.</p>
+</div></header>
+<main class="wrap" id="app"><p class="sub">Loading latest scan…</p></main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REPO="unaveragetech/PagesXcrawler";
+function issue(kind){const t=$("#target").value.trim();if(!t)return alert("Enter a domain or IP");
+ const title=kind==="scan"?`scan: ${t}`:`crawl: ${/^https?:\/\//.test(t)?t:"https://"+t} 2`;
+ location.href=`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent("Submitted from the PagesXcrawler scanner page.")}`;}
+$("#go").onclick=()=>issue("scan");$("#crawl").onclick=()=>issue("crawl");
+$("#target").addEventListener("keydown",e=>{if(e.key==="Enter")issue("scan")});
+const kv=o=>o&&typeof o==="object"?`<table>${Object.entries(o).filter(([,v])=>v!==null&&v!==""&&v!==undefined)
+ .map(([k,v])=>`<tr><th>${esc(k)}</th><td>${typeof v==="object"?`<code>${esc(JSON.stringify(v))}</code>`:esc(v)}</td></tr>`).join("")}</table>`:"—";
+const list=a=>a&&a.length?a.map(x=>`<code>${esc(typeof x==="object"?JSON.stringify(x):x)}</code>`).join("<br>"):"—";
+function section(name,s,body){if(!s)return"";
+ const st=s.status==="ok"?'<span class="pill ok">ok</span>':s.status==="skipped"?'<span class="pill warn">skipped</span>':'<span class="pill bad">'+esc(s.status)+'</span>';
+ return `<section class="card"><h2>${esc(name)} ${st}</h2><p class="src">Source: ${esc(s.source||"")} · ${esc(s.ms??"")} ms${s.error?` · <span class="bad">${esc(s.error)}</span>`:""}</p>${body||""}</section>`;}
+function render(r){
+ const S=r.sections||{}, d=n=>(S[n]||{}).data||{};
+ let h=`<div class="grid">
+  <div class="stat"><span>Target</span><b>${esc(r.target.display)}</b><span>${esc(r.target.kind)}${r.target.punycode?" · "+esc(r.target.punycode):""}</span></div>
+  <div class="stat"><span>Resolved IPs</span><b>${(r.resolved_ips||[]).length}</b><span>${esc((r.resolved_ips||[]).join(", "))}</span></div>
+  <div class="stat"><span>Scanned</span><b style="font-size:1rem">${esc(r.scanned_at)}</b><span>${esc(r.duration_ms)} ms total</span></div>
+  <div class="stat"><span>Source conflicts</span><b class="${(r.conflicts||[]).length?"warn":"ok"}">${(r.conflicts||[]).length}</b><span>cross-check disagreements</span></div></div>`;
+ if(r.blocked)h+=`<section class="card"><h2 class="bad">Blocked</h2><p>${esc(r.blocked)}</p></section>`;
+ if((r.conflicts||[]).length)h+=`<section class="card"><h2>⚠️ Cross-source conflicts</h2><pre>${esc(JSON.stringify(r.conflicts,null,2))}</pre></section>`;
+ // DNS
+ const dns=d("dns"); if(dns.records){let rows="";
+  for(const[rt,v]of Object.entries(dns.records)){const ans=(v.cloudflare.answers||[]);
+   rows+=`<tr><th>${esc(rt)}</th><td>${ans.length?ans.map(a=>`<code>${esc(a.data)}</code> <span class="src">ttl ${esc(a.ttl)}</span>`).join("<br>"):"—"}</td>
+   <td class="${v.agree?"ok":"warn"}">${v.agree?"resolvers agree":"differ"}</td></tr>`;}
+  h+=section("DNS records",S.dns,`<p>DNSSEC DS/DNSKEY present: <b>${dns.dnssec_ds_or_dnskey_present}</b> · AD flag: <b>${dns.resolver_authenticated_data_flag}</b></p><table><tr><th>Type</th><th>Answers (Cloudflare)</th><th>Google cross-check</th></tr>${rows}</table>`);}
+ h+=section("Registration (RDAP)",S.rdap,kv(d("rdap")));
+ const ip=d("ip_intelligence");
+ if(ip.ip)h+=section("IP intelligence — "+ip.ip,S.ip_intelligence,
+   `<p>ASN: <b>${esc(ip.asn??"—")}</b></p><h3>ip-api.com</h3>${kv((ip.sources||{})["ip-api"])}
+    <h3>ipwho.is</h3>${kv((ip.sources||{})["ipwho.is"])}<h3>PeeringDB</h3>${kv(ip.peeringdb)}`);
+ h+=section("Reverse DNS",S.reverse_dns,`<pre>${esc(JSON.stringify(d("reverse_dns"),null,2))}</pre>`);
+ const tls=d("tls"); if(tls.host)h+=section("TLS certificate",S.tls,kv(tls));
+ const http=d("http");
+ if(http.https){let b="";
+  for(const sch of["https","http"]){const p=http[sch]||{};b+=`<h3>${sch.toUpperCase()}</h3>
+   <p>${(p.chain||[]).map(c=>`<code>${esc(c.url)}</code> → <b>${esc(c.status??c.error)}</b> (${esc(c.ms)} ms)`).join("<br>")}</p>`;
+   if(p.final){const f=p.final;b+=kv({title:f.title,server:(f.headers||{}).Server||(f.headers||{}).server,
+     content_type:f.content_type,bytes:f.content_length,links:f.links,forms:f.forms,scripts:f.scripts,
+     generator:f.generator,tech_hints:(f.tech_hints||[]).join(", ")});
+    b+=`<h3>Security headers</h3>${kv(f.security_headers)}<h3>Meta</h3>${kv(f.meta)}`;}}
+  for(const n of["robots.txt","sitemap.xml",".well-known/security.txt"])
+   if(http[n])b+=`<h3>${n}</h3><p>Status ${esc(http[n].status??http[n].error)}</p>${http[n].excerpt?`<pre>${esc(http[n].excerpt)}</pre>`:""}`;
+  h+=section("HTTP / HTTPS",S.http,b);}
+ const ports=d("ports");
+ if(ports.all)h+=section("Ports (TCP connect)",S.ports,
+  `<p>${ports.open.length} open of ${ports.checked} checked on ${esc(ports.ip)}</p>
+   <table><tr><th>Port</th><th>Service</th><th>State</th><th>Banner</th></tr>
+   ${ports.all.map(p=>`<tr><td>${p.port}</td><td>${esc(p.service)}</td><td class="${p.state==="open"?"ok":""}">${esc(p.state)}</td><td>${esc(p.banner||"")}</td></tr>`).join("")}</table>`);
+ const ct=d("certificate_transparency");
+ if(ct.certificates!==undefined)h+=section("Certificate transparency (crt.sh)",S.certificate_transparency,
+  `<p>${ct.certificates} certificates · ${ct.unique_names} unique names · latest expiry ${esc(ct.latest_not_after)}</p>
+   <h3>Issuers</h3>${kv(ct.issuers)}<h3>Subdomains (${(ct.subdomains||[]).length})</h3><p>${list(ct.subdomains)}</p>
+   <h3>Resolving sample</h3>${kv(ct.subdomains_resolving_sample)}`);
+ const em=d("email_security");
+ if(em.verdict)h+=section("Email security",S.email_security,
+  `<p>SPF <b class="${em.verdict.spf?"ok":"bad"}">${em.verdict.spf}</b> · DMARC <b class="${em.verdict.dmarc?"ok":"bad"}">${em.verdict.dmarc}</b> · DKIM selector found <b>${em.verdict.dkim_any_selector}</b></p>${kv({mx:em.mx,spf:em.spf,dmarc:em.dmarc,dkim:em.dkim_selectors_found,mta_sts:em.mta_sts,tls_rpt:em.tls_rpt})}`);
+ const bl=d("blocklists");
+ if(bl.results)h+=section("DNS blocklists",S.blocklists,
+  `<table>${bl.results.map(x=>`<tr><th>${esc(x.list)}</th><td class="${x.listed?"bad":"ok"}">${x.listed?"LISTED "+esc(x.codes.join(",")):"not listed"}</td></tr>`).join("")}</table>`);
+ h+=section("Reachability (IPv4/IPv6)",S.reachability,kv(d("reachability")));
+ h+=section("Reputation & archive",S.reputation_archive,`<pre>${esc(JSON.stringify(d("reputation_archive"),null,2))}</pre>`);
+ h+=`<section class="card"><h2>Raw JSON</h2><p><a href="data/scan.json">data/scan.json</a></p>
+     <details><summary>Full report</summary><pre>${esc(JSON.stringify(r,null,2))}</pre></details></section>`;
+ $("#app").innerHTML=h;
+}
+const q=new URLSearchParams(location.search).get("file");
+fetch(q?("data/scans/"+q):"data/scan.json",{cache:"no-store"}).then(r=>r.json()).then(render)
+ .catch(e=>{$("#app").innerHTML=`<section class="card"><h2>No scan yet</h2><p class="sub">Submit a target above — the first report will appear here. (${esc(e.message)})</p></section>`;});
+fetch("data/scans/index.json",{cache:"no-store"}).then(r=>r.json()).then(idx=>{
+ if(!idx.length)return;const el=document.createElement("section");el.className="card";
+ el.innerHTML=`<h2>Past scans</h2><table>${idx.map(i=>`<tr><td><a href="scan.html?file=${encodeURIComponent(i.file)}">${esc(i.target)}</a></td><td>${esc(i.kind)}</td><td>${esc(i.scanned_at)}</td></tr>`).join("")}</table>`;
+ $("#app").appendChild(el);}).catch(()=>{});
+</script></body></html>

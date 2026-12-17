@@ -5,8 +5,12 @@ on:
     types: [opened, edited]
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'crawl or scan'
+        required: false
+        default: 'crawl'
       url:
-        description: 'URL to crawl'
+        description: 'URL to crawl, or IP/domain to scan (mode=scan)'
         required: true
       depth:
         description: 'Crawl depth'
@@ -28,7 +32,7 @@ on:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    if: contains(github.event.issue.title, 'crawl:') || github.event_name == 'workflow_dispatch'
+    if: contains(github.event.issue.title, 'crawl:') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'scan')
 
     permissions:
       contents: write
@@ -182,3 +186,46 @@ jobs:
           -H "Accept: application/vnd.github.v3+json" \
           "https://api.github.com/repos/${{ github.repository }}/issues/${{ env.ISSUE_NUMBER }}" \
           -d '{"state":"closed"}'
+
+  scan:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.title, 'scan:') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'scan')
+    permissions:
+      contents: write
+      issues: write
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.MY_PAT }}
+    - uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+    - name: Parse scan target
+      run: |
+        if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+          echo "TARGET=${{ inputs.url }}" >> "$GITHUB_ENV"
+          echo "ISSUE_NUMBER=0" >> "$GITHUB_ENV"
+        else
+          title="${{ github.event.issue.title }}"
+          target=$(echo "$title" | sed -E 's/^scan:[[:space:]]*//; s/[[:space:]].*$//')
+          echo "TARGET=$target" >> "$GITHUB_ENV"
+          echo "ISSUE_NUMBER=${{ github.event.issue.number }}" >> "$GITHUB_ENV"
+        fi
+    - name: Run deep scanner (stdlib only, public targets)
+      run: python scanner.py "$TARGET"
+    - name: Commit scan report
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add data/scan.json data/scans/ scan.html
+        git commit -m "Scan report: $TARGET [run #${{ github.run_id }}]" || echo "nothing to commit"
+        git push
+    - name: Comment + close issue
+      if: env.ISSUE_NUMBER != '0'
+      run: |
+        summary=$(python -c "import json;r=json.load(open('data/scan.json'));print('Scan complete: **'+r['target']['host']+'** ('+r['target']['kind']+')\n\n- IPs: '+', '.join(r.get('resolved_ips') or [])+'\n- Sections: '+', '.join(k+'='+str(v.get('status')) for k,v in r['sections'].items())+'\n- Conflicts: '+str(len(r.get('conflicts') or []))+'\n\nFull report: https://${{ github.repository_owner }}.github.io/${{ github.repository_name }}/scan.html')")
+        curl -s -X POST -H "Authorization: token ${{ secrets.MY_PAT }}" -H "Accept: application/vnd.github.v3+json" \
+          "https://api.github.com/repos/${{ github.repository }}/issues/${{ env.ISSUE_NUMBER }}/comments" \
+          -d "$(python -c "import json,sys;print(json.dumps({'body':sys.argv[1]}))" "$summary")"
+        curl -s -X PATCH -H "Authorization: token ${{ secrets.MY_PAT }}" \
+          "https://api.github.com/repos/${{ github.repository }}/issues/${{ env.ISSUE_NUMBER }}" -d '{"state":"closed"}'
