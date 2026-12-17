@@ -1,5 +1,12 @@
 [
   {
+    "target": "tokenbroker.org",
+    "kind": "domain",
+    "scanned_at": "2026-12-17T05:46:18.802483+00:00",
+    "file": "20261217T054644Z-tokenbroker-org.json",
+    "blocked": null
+  },
+  {
     "target": "example.com",
     "kind": "domain",
     "scanned_at": "2026-12-17T05:41:51.558845+00:00",

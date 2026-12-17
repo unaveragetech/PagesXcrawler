@@ -1,0 +1,1073 @@
+{
+  "schema": "pagesxcrawler-scan/2",
+  "input": "tokenbroker.org",
+  "target": {
+    "kind": "domain",
+    "host": "tokenbroker.org",
+    "display": "tokenbroker.org",
+    "punycode": null,
+    "port": null,
+    "scheme": null,
+    "path": null
+  },
+  "scanned_at": "2026-12-17T05:46:18.802483+00:00",
+  "scanner": "PagesXcrawler scanner.py",
+  "sections": {
+    "dns": {
+      "section": "dns",
+      "source": "Cloudflare DoH + Google DoH (cross-check)",
+      "status": "ok",
+      "ms": 295.7,
+      "error": null,
+      "data": {
+        "records": {
+          "A": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "104.21.68.27"
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "172.67.185.121"
+                }
+              ],
+              "ms": 65.1,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "104.21.68.27"
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "172.67.185.121"
+                }
+              ],
+              "ms": 145.3,
+              "authority": []
+            },
+            "agree": true
+          },
+          "AAAA": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3030::ac43:b979"
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3037::6815:441b"
+                }
+              ],
+              "ms": 90.5,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3037::6815:441b"
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3030::ac43:b979"
+                }
+              ],
+              "ms": 54.8,
+              "authority": []
+            },
+            "agree": true
+          },
+          "NS": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "NS",
+                  "ttl": 86400,
+                  "data": "keanu.ns.cloudflare.com"
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "NS",
+                  "ttl": 86400,
+                  "data": "paris.ns.cloudflare.com"
+                }
+              ],
+              "ms": 58.6,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "NS",
+                  "ttl": 21600,
+                  "data": "paris.ns.cloudflare.com"
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "NS",
+                  "ttl": 21600,
+                  "data": "keanu.ns.cloudflare.com"
+                }
+              ],
+              "ms": 80.5,
+              "authority": []
+            },
+            "agree": true
+          },
+          "TXT": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "TXT",
+                  "ttl": 300,
+                  "data": "\"v=spf1 -all\""
+                }
+              ],
+              "ms": 80.6,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "TXT",
+                  "ttl": 300,
+                  "data": "v=spf1 -all"
+                }
+              ],
+              "ms": 55.4,
+              "authority": []
+            },
+            "agree": true
+          },
+          "SOA": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "SOA",
+                  "ttl": 1800,
+                  "data": "keanu.ns.cloudflare.com. dns.cloudflare.com. 2422277404 10000 2400 604800 1800"
+                }
+              ],
+              "ms": 56.4,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "SOA",
+                  "ttl": 1800,
+                  "data": "keanu.ns.cloudflare.com. dns.cloudflare.com. 2422277404 10000 2400 604800 1800"
+                }
+              ],
+              "ms": 110.0,
+              "authority": []
+            },
+            "agree": true
+          },
+          "HTTPS": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "HTTPS",
+                  "ttl": 300,
+                  "data": "1 . alpn=h3,h2 ipv4hint=104.21.68.27,172.67.185.121 ech=AEX+DQBBeAAgACA4oPQfvIsy6HEyYJs7nb0w9W+QjBi+t8HnqwXubxu6EgAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3030::ac43:b979,2606:4700:3037::6815:441b"
+                }
+              ],
+              "ms": 25.4,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "HTTPS",
+                  "ttl": 300,
+                  "data": "1 . alpn=h3,h2 ipv4hint=104.21.68.27,172.67.185.121 ech=AEX+DQBBeAAgACA4oPQfvIsy6HEyYJs7nb0w9W+QjBi+t8HnqwXubxu6EgAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3030::ac43:b979,2606:4700:3037::6815:441b"
+                }
+              ],
+              "ms": 42.2,
+              "authority": []
+            },
+            "agree": true
+          },
+          "DS": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "DS",
+                  "ttl": 3600,
+                  "data": "2371 13 2 a266efe39228546d4bb07bfcff33a587e192820f98b1e47f5b24f74f54cf224e"
+                }
+              ],
+              "ms": 27.5,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "DS",
+                  "ttl": 3600,
+                  "data": "2371 13 2 A266EFE39228546D4BB07BFCFF33A587E192820F98B1E47F5B24F74F54CF224E"
+                }
+              ],
+              "ms": 58.9,
+              "authority": []
+            },
+            "agree": true
+          },
+          "DNSKEY": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "DNSKEY",
+                  "ttl": 3600,
+                  "data": "256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA=="
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "DNSKEY",
+                  "ttl": 3600,
+                  "data": "257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0dxCjjnopKl+GqJxpVXckHAeF+KkxLbxILfDLUT0rAK9iUzy1L53eKGQ=="
+                }
+              ],
+              "ms": 23.7,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": true,
+              "answers": [
+                {
+                  "name": "tokenbroker.org",
+                  "type": "DNSKEY",
+                  "ttl": 3600,
+                  "data": "257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0dxCjjnopKl+GqJxpVXckHAeF+KkxLbxILfDLUT0rAK9iUzy1L53eKGQ=="
+                },
+                {
+                  "name": "tokenbroker.org",
+                  "type": "DNSKEY",
+                  "ttl": 3600,
+                  "data": "256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA=="
+                }
+              ],
+              "ms": 40.5,
+              "authority": []
+            },
+            "agree": true
+          }
+        },
+        "conflicts": [],
+        "dnssec_ds_or_dnskey_present": true,
+        "resolver_authenticated_data_flag": true
+      }
+    },
+    "rdap": {
+      "section": "rdap",
+      "source": "rdap.org (IANA bootstrap redirect)",
+      "status": "ok",
+      "ms": 438.3,
+      "error": null,
+      "data": {
+        "handle": null,
+        "ldh_name": "tokenbroker.org",
+        "status": [
+          "client transfer prohibited"
+        ],
+        "events": {
+          "expiration": "2027-10-11T03:19:22.518Z",
+          "registration": "2026-10-11T03:19:22.518Z",
+          "last changed": "2026-10-16T03:20:10.636Z",
+          "last update of RDAP database": "2026-12-17T05:46:19.525Z"
+        },
+        "entities": [
+          {
+            "roles": [
+              "registrar"
+            ],
+            "name": "Cloudflare, Inc.",
+            "handle": "1910"
+          }
+        ],
+        "nameservers": [
+          "keanu.ns.cloudflare.com",
+          "paris.ns.cloudflare.com"
+        ],
+        "secure_dns": {
+          "delegationSigned": true,
+          "maxSigLife": 1,
+          "dsData": [
+            {
+              "keyTag": 2371,
+              "algorithm": 13,
+              "digest": "A266EFE39228546D4BB07BFCFF33A587E192820F98B1E47F5B24F74F54CF224E",
+              "digestType": 2
+            }
+          ]
+        },
+        "start_address": null,
+        "end_address": null,
+        "ip_version": null,
+        "country": null,
+        "name": null,
+        "type": null,
+        "port43_whois": null
+      }
+    },
+    "reverse_dns": {
+      "section": "reverse_dns",
+      "source": "PTR via DoH + system resolver",
+      "status": "ok",
+      "ms": 44.7,
+      "error": null,
+      "data": {
+        "ptr_query": "27.68.21.104.in-addr.arpa",
+        "doh": {
+          "source": "Cloudflare DoH",
+          "status_code": 3,
+          "authenticated_data": false,
+          "answers": [],
+          "ms": 29.6,
+          "authority": [
+            "cruz.ns.cloudflare.com. dns.cloudflare.com. 2288625502 10000 2400 604800 3600"
+          ]
+        },
+        "system_resolver": "(herror)"
+      }
+    },
+    "ip_intelligence": {
+      "section": "ip_intelligence",
+      "source": "ip-api.com + ipwho.is + RDAP + PeeringDB (cross-check)",
+      "status": "ok",
+      "ms": 416.1,
+      "error": null,
+      "data": {
+        "ip": "104.21.68.27",
+        "asn": 13335,
+        "sources": {
+          "ip-api": {
+            "status": "success",
+            "country": "United States",
+            "countryCode": "US",
+            "regionName": "New Jersey",
+            "city": "Newark",
+            "zip": "07175",
+            "lat": 40.7357,
+            "lon": -74.1724,
+            "timezone": "America/New_York",
+            "isp": "Cloudflare, Inc.",
+            "org": "Cloudflare, Inc.",
+            "as": "AS13335 Cloudflare, Inc.",
+            "asname": "CLOUDFLARENET",
+            "reverse": "",
+            "mobile": false,
+            "proxy": false,
+            "hosting": true,
+            "query": "104.21.68.27"
+          },
+          "ipwho.is": {
+            "country": "United States",
+            "country_code": "US",
+            "region": "California",
+            "city": "San Francisco",
+            "latitude": 37.774926,
+            "longitude": -122.4194208,
+            "timezone": {
+              "id": "America/Los_Angeles",
+              "abbr": "PST",
+              "is_dst": false,
+              "offset": -28800,
+              "utc": "-08:00"
+            },
+            "isp": null,
+            "org": "Cloudflare, Inc.",
+            "asn": 13335,
+            "connection": {
+              "asn": 13335,
+              "org": "Cloudflare, Inc.",
+              "isp": "Cloudflare, Inc.",
+              "domain": "cloudflare.com"
+            },
+            "success": true,
+            "message": null
+          }
+        },
+        "peeringdb": {
+          "name": "Cloudflare",
+          "aka": "",
+          "website": "https://www.cloudflare.com",
+          "info_type": "Content",
+          "info_traffic": "",
+          "info_scope": "Global",
+          "policy_general": "Open",
+          "irr_as_set": "ARIN::AS13335:AS-CLOUDFLARE"
+        },
+        "conflicts": [
+          {
+            "field": "city",
+            "ip-api": "Newark",
+            "ipwho.is": "San Francisco"
+          }
+        ]
+      }
+    },
+    "tls": {
+      "section": "tls",
+      "source": "direct TLS handshake (ssl module)",
+      "status": "ok",
+      "ms": 59.7,
+      "error": null,
+      "data": {
+        "host": "tokenbroker.org",
+        "ip": "104.21.68.27",
+        "port": 443,
+        "protocol": "TLSv1.3",
+        "cipher": [
+          "TLS_AES_256_GCM_SHA384",
+          "TLSv1.3",
+          256
+        ],
+        "alpn": null,
+        "handshake_ms": 54.8,
+        "chain_verified": true,
+        "verify_error": null,
+        "subject": {
+          "commonName": "tokenbroker.org"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "Google Trust Services",
+          "commonName": "WE1"
+        },
+        "san_dns": [
+          "tokenbroker.org",
+          "webface.tokenbroker.org",
+          "*.webface.tokenbroker.org"
+        ],
+        "san_count": 3,
+        "not_before": "Dec  9 03:48:10 2026 GMT",
+        "not_after": "Mar  9 04:48:06 2027 GMT",
+        "days_until_expiry": 81,
+        "serial": "CC498350ADDF5B180EBFDBE996D367FE",
+        "sha256_fingerprint": "5ccfcaa776cf9658a91144ac63a10fc49869c38879a53c74dc04a2b965595b47",
+        "ocsp_uris": null,
+        "ca_issuers": [
+          "http://i.pki.goog/we1.crt"
+        ]
+      }
+    },
+    "ports": {
+      "section": "ports",
+      "source": "TCP connect only, 1.5s timeout, banner read on greeting ports",
+      "status": "ok",
+      "ms": 1506.9,
+      "error": null,
+      "data": {
+        "ip": "104.21.68.27",
+        "checked": 20,
+        "open": [
+          {
+            "port": 80,
+            "service": "http",
+            "state": "open",
+            "ms": 6.2,
+            "banner": null
+          },
+          {
+            "port": 443,
+            "service": "https",
+            "state": "open",
+            "ms": 6.1,
+            "banner": null
+          },
+          {
+            "port": 8080,
+            "service": "http-alt",
+            "state": "open",
+            "ms": 5.9,
+            "banner": null
+          },
+          {
+            "port": 8443,
+            "service": "https-alt",
+            "state": "open",
+            "ms": 5.4,
+            "banner": null
+          }
+        ],
+        "all": [
+          {
+            "port": 21,
+            "service": "ftp",
+            "state": "closed/filtered",
+            "ms": 1503.3,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 22,
+            "service": "ssh",
+            "state": "closed/filtered",
+            "ms": 1502.9,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 23,
+            "service": "telnet",
+            "state": "closed/filtered",
+            "ms": 1501.7,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 25,
+            "service": "smtp",
+            "state": "closed/filtered",
+            "ms": 1501.8,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 53,
+            "service": "dns",
+            "state": "closed/filtered",
+            "ms": 1501.6,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 80,
+            "service": "http",
+            "state": "open",
+            "ms": 6.2,
+            "banner": null
+          },
+          {
+            "port": 110,
+            "service": "pop3",
+            "state": "closed/filtered",
+            "ms": 1501.0,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 143,
+            "service": "imap",
+            "state": "closed/filtered",
+            "ms": 1500.9,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 443,
+            "service": "https",
+            "state": "open",
+            "ms": 6.1,
+            "banner": null
+          },
+          {
+            "port": 465,
+            "service": "smtps",
+            "state": "closed/filtered",
+            "ms": 1500.9,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 587,
+            "service": "submission",
+            "state": "closed/filtered",
+            "ms": 1501.8,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 993,
+            "service": "imaps",
+            "state": "closed/filtered",
+            "ms": 1501.5,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 995,
+            "service": "pop3s",
+            "state": "closed/filtered",
+            "ms": 1501.4,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 3306,
+            "service": "mysql",
+            "state": "closed/filtered",
+            "ms": 1501.2,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 3389,
+            "service": "rdp",
+            "state": "closed/filtered",
+            "ms": 1501.1,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 5432,
+            "service": "postgres",
+            "state": "closed/filtered",
+            "ms": 1501.8,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 6379,
+            "service": "redis",
+            "state": "closed/filtered",
+            "ms": 1501.6,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 8080,
+            "service": "http-alt",
+            "state": "open",
+            "ms": 5.9,
+            "banner": null
+          },
+          {
+            "port": 8443,
+            "service": "https-alt",
+            "state": "open",
+            "ms": 5.4,
+            "banner": null
+          },
+          {
+            "port": 27017,
+            "service": "mongodb",
+            "state": "closed/filtered",
+            "ms": 1500.9,
+            "error": "TimeoutError"
+          }
+        ]
+      }
+    },
+    "blocklists": {
+      "section": "blocklists",
+      "source": "DNSBL via DoH (A query on reversed IP)",
+      "status": "ok",
+      "ms": 134.7,
+      "error": null,
+      "data": {
+        "ip": "104.21.68.27",
+        "results": [
+          {
+            "list": "zen.spamhaus.org",
+            "listed": true,
+            "codes": [
+              "127.255.255.254"
+            ],
+            "error": null
+          },
+          {
+            "list": "bl.spamcop.net",
+            "listed": false,
+            "codes": [],
+            "error": null
+          },
+          {
+            "list": "b.barracudacentral.org",
+            "listed": false,
+            "codes": [],
+            "error": null
+          },
+          {
+            "list": "dnsbl.sorbs.net",
+            "listed": false,
+            "codes": [],
+            "error": null
+          },
+          {
+            "list": "cbl.abuseat.org",
+            "listed": true,
+            "codes": [
+              "127.255.255.254"
+            ],
+            "error": null
+          }
+        ],
+        "listed_on": [
+          "zen.spamhaus.org",
+          "cbl.abuseat.org"
+        ]
+      }
+    },
+    "reachability": {
+      "section": "reachability",
+      "source": "TCP connect :443",
+      "status": "ok",
+      "data": {
+        "104.21.68.27": {
+          "tcp443": "open",
+          "ms": 5.7
+        },
+        "172.67.185.121": {
+          "tcp443": "open",
+          "ms": 5.3
+        },
+        "2606:4700:3030::ac43:b979": {
+          "tcp443": "OSError",
+          "ms": 0.0
+        },
+        "2606:4700:3037::6815:441b": {
+          "tcp443": "OSError",
+          "ms": 0.0
+        }
+      }
+    },
+    "http": {
+      "section": "http",
+      "source": "direct HTTP + HTTPS probes",
+      "status": "ok",
+      "ms": 860.4,
+      "error": null,
+      "data": {
+        "https": {
+          "chain": [
+            {
+              "url": "https://tokenbroker.org/",
+              "status": 403,
+              "ms": 51.0,
+              "location": null,
+              "server": "cloudflare"
+            }
+          ],
+          "final": {
+            "url": "https://tokenbroker.org/",
+            "status": 403,
+            "headers": {
+              "Date": "Thu, 17 Dec 2026 05:46:21 GMT",
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "5215",
+              "Connection": "close",
+              "Accept-Ch": "Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA",
+              "Cf-Mitigated": "challenge",
+              "Content-Security-Policy": "default-src 'none'; script-src 'nonce-5Oe1tyD1TniZN2BbqpedqJ' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'",
+              "Server": "cloudflare",
+              "Critical-Ch": "Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA",
+              "Cross-Origin-Embedder-Policy": "require-corp",
+              "Cross-Origin-Opener-Policy": "same-origin",
+              "Cross-Origin-Resource-Policy": "same-origin",
+              "Origin-Agent-Cluster": "?1",
+              "Permissions-Policy": "accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*",
+              "Referrer-Policy": "same-origin",
+              "Server-Timing": "chlray;desc=\"a6b3a07df95c5e51\"",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "SAMEORIGIN",
+              "Speculation-Rules": "\"/cdn-cgi/speculation\"",
+              "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=NKUNkVYZA6qvfyVqk3JBctcsWX3DxrhI%2BB9rQY%2B3J1Dm4o9KNE%2FUx2jMOLziH%2B9cfZYgtW1mEsko3Q6Nvp0m7EvratsupaHMfeJahbSmnNYi8VZNzbATS70s96%2FkM2knU78%3D\"}]}",
+              "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+              "CF-RAY": "a6b3a07df95c5e51-SEA",
+              "alt-svc": "h3=\":443\"; ma=86400"
+            },
+            "security_headers": {
+              "strict-transport-security": null,
+              "content-security-policy": "default-src 'none'; script-src 'nonce-5Oe1tyD1TniZN2BbqpedqJ' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'",
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "SAMEORIGIN",
+              "referrer-policy": "same-origin",
+              "permissions-policy": "accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "x-xss-protection": null
+            },
+            "security_headers_present": [
+              "content-security-policy",
+              "x-content-type-options",
+              "x-frame-options",
+              "referrer-policy",
+              "permissions-policy",
+              "cross-origin-opener-policy",
+              "cross-origin-resource-policy"
+            ],
+            "cookies_sample": [],
+            "content_type": "text/html; charset=UTF-8",
+            "content_length": 5215,
+            "title": "Just a moment...",
+            "meta": {
+              "robots": "noindex,nofollow",
+              "viewport": "width=device-width,initial-scale=1"
+            },
+            "generator": null,
+            "tech_hints": [
+              "cloudflare"
+            ],
+            "links": 0,
+            "forms": 0,
+            "scripts": 1
+          }
+        },
+        "http": {
+          "chain": [
+            {
+              "url": "http://tokenbroker.org/",
+              "status": 301,
+              "ms": 26.7,
+              "location": "https://tokenbroker.org/",
+              "server": "cloudflare"
+            },
+            {
+              "url": "https://tokenbroker.org/",
+              "status": 403,
+              "ms": 40.3,
+              "location": null,
+              "server": "cloudflare"
+            }
+          ],
+          "final": {
+            "url": "https://tokenbroker.org/",
+            "status": 403,
+            "headers": {
+              "Date": "Thu, 17 Dec 2026 05:46:21 GMT",
+              "Content-Type": "text/html; charset=UTF-8",
+              "Content-Length": "5215",
+              "Connection": "close",
+              "Accept-Ch": "Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA",
+              "Cf-Mitigated": "challenge",
+              "Content-Security-Policy": "default-src 'none'; script-src 'nonce-aLsDZH42cJ0RGfy5SiRsmA' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'",
+              "Server": "cloudflare",
+              "Critical-Ch": "Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA",
+              "Cross-Origin-Embedder-Policy": "require-corp",
+              "Cross-Origin-Opener-Policy": "same-origin",
+              "Cross-Origin-Resource-Policy": "same-origin",
+              "Origin-Agent-Cluster": "?1",
+              "Permissions-Policy": "accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*",
+              "Referrer-Policy": "same-origin",
+              "Server-Timing": "chlray;desc=\"a6b3a07e6db3531f\"",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "SAMEORIGIN",
+              "Speculation-Rules": "\"/cdn-cgi/speculation\"",
+              "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=FXfHZvefL%2FMw3NJIaElLiIWq35M8RbX1LN7je2RckdESF9hJu8Hx1z4V8TIxAoS9jUF5J56TpE0MGVeUOc5slfZVeD7Bz%2B3Jqe9RUJwLV8euYk21dXyKKgG7As187epme1s%3D\"}]}",
+              "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+              "CF-RAY": "a6b3a07e6db3531f-SEA",
+              "alt-svc": "h3=\":443\"; ma=86400"
+            },
+            "security_headers": {
+              "strict-transport-security": null,
+              "content-security-policy": "default-src 'none'; script-src 'nonce-aLsDZH42cJ0RGfy5SiRsmA' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'",
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "SAMEORIGIN",
+              "referrer-policy": "same-origin",
+              "permissions-policy": "accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "x-xss-protection": null
+            },
+            "security_headers_present": [
+              "content-security-policy",
+              "x-content-type-options",
+              "x-frame-options",
+              "referrer-policy",
+              "permissions-policy",
+              "cross-origin-opener-policy",
+              "cross-origin-resource-policy"
+            ],
+            "cookies_sample": [],
+            "content_type": "text/html; charset=UTF-8",
+            "content_length": 5215,
+            "title": "Just a moment...",
+            "meta": {
+              "robots": "noindex,nofollow",
+              "viewport": "width=device-width,initial-scale=1"
+            },
+            "generator": null,
+            "tech_hints": [
+              "cloudflare"
+            ],
+            "links": 0,
+            "forms": 0,
+            "scripts": 1
+          }
+        },
+        "robots.txt": {
+          "status": 200,
+          "error": null,
+          "excerpt": "# TokenBroker public site policy.\n#\n# Search engines and AI assistants/agents that fetch pages on behalf of a user\n# are welcome to read the public pages. Bulk training crawlers stay disallowed\n# (content signal ai-train=no). Authenticated surfaces are off limits.\n#\n# NOTE: before this file existed, Cloudflare's managed robots.txt for the\n# tokenbroker.org zone was served instead and disallowed most AI agents. A\n# robots.txt provided by the site takes precedence over it (verified on all\n# three tokenbroker.org hostnames). If a Cloudflare block ever reappears above\n# this line, disable it in th"
+        },
+        "sitemap.xml": {
+          "status": 403,
+          "error": null,
+          "excerpt": null
+        },
+        ".well-known/security.txt": {
+          "status": 404,
+          "error": null,
+          "excerpt": null
+        }
+      }
+    },
+    "certificate_transparency": {
+      "section": "certificate_transparency",
+      "source": "crt.sh",
+      "status": "ok",
+      "ms": 20642.7,
+      "error": null,
+      "data": {
+        "certificates": 14,
+        "unique_names": 2,
+        "subdomains": [
+          "www.tokenbroker.org"
+        ],
+        "subdomains_resolving_sample": {},
+        "issuers": {
+          "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3": 12,
+          "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36": 1,
+          "C=US, O=Google Trust Services, CN=WE1": 1
+        },
+        "latest_not_after": "2027-01-10T03:47:48"
+      }
+    },
+    "email_security": {
+      "section": "email_security",
+      "source": "SPF/DMARC/DKIM-selector/MTA-STS via DoH",
+      "status": "ok",
+      "ms": 125.4,
+      "error": null,
+      "data": {
+        "mx": [],
+        "spf": [
+          "v=spf1 -all"
+        ],
+        "dmarc": [
+          "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:llewknight88@gmail.com",
+          "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:primecomputerpieces@gmail.com"
+        ],
+        "dkim_selectors_found": {
+          "default": "v=DKIM1; p=",
+          "google": "v=DKIM1; p=",
+          "selector1": "v=DKIM1; p=",
+          "selector2": "v=DKIM1; p=",
+          "k1": "v=DKIM1; p=",
+          "mail": "v=DKIM1; p=",
+          "dkim": "v=DKIM1; p=",
+          "s1": "v=DKIM1; p=",
+          "s2": "v=DKIM1; p="
+        },
+        "mta_sts": [],
+        "tls_rpt": [],
+        "verdict": {
+          "spf": true,
+          "dmarc": true,
+          "dkim_any_selector": true
+        }
+      }
+    },
+    "reputation_archive": {
+      "section": "reputation_archive",
+      "source": "Wayback Machine availability + URLScan search (keyless)",
+      "status": "ok",
+      "ms": 873.3,
+      "error": null,
+      "data": {
+        "wayback": {
+          "closest": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20261013153257/https://tokenbroker.org/",
+            "timestamp": "20261013153257"
+          }
+        },
+        "urlscan_recent": [],
+        "urlscan_error": "bad JSON (HTTP 429): Expecting value: line 1 column 1 (char 0)",
+        "urlscan_total": null
+      }
+    }
+  },
+  "resolved_ips": [
+    "104.21.68.27",
+    "172.67.185.121",
+    "2606:4700:3030::ac43:b979",
+    "2606:4700:3037::6815:441b"
+  ],
+  "ipv4": [
+    "104.21.68.27",
+    "172.67.185.121"
+  ],
+  "ipv6": [
+    "2606:4700:3030::ac43:b979",
+    "2606:4700:3037::6815:441b"
+  ],
+  "conflicts": [
+    {
+      "section": "ip_intelligence",
+      "field": "city",
+      "ip-api": "Newark",
+      "ipwho.is": "San Francisco"
+    }
+  ],
+  "duration_ms": 25414.0
+}
