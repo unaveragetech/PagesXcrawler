@@ -1,0 +1,1075 @@
+{
+  "schema": "pagesxcrawler-scan/2",
+  "input": "Minewind.com",
+  "target": {
+    "kind": "domain",
+    "host": "minewind.com",
+    "display": "minewind.com",
+    "punycode": null,
+    "port": null,
+    "scheme": null,
+    "path": null
+  },
+  "scanned_at": "2026-12-17T06:02:04.041868+00:00",
+  "scanner": "PagesXcrawler scanner.py",
+  "sections": {
+    "dns": {
+      "section": "dns",
+      "source": "Cloudflare DoH + Google DoH (cross-check)",
+      "status": "ok",
+      "ms": 169.9,
+      "error": null,
+      "data": {
+        "records": {
+          "A": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "104.21.65.149"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "172.67.146.171"
+                }
+              ],
+              "ms": 64.1,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "172.67.146.171"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "A",
+                  "ttl": 300,
+                  "data": "104.21.65.149"
+                }
+              ],
+              "ms": 35.8,
+              "authority": []
+            },
+            "agree": true
+          },
+          "AAAA": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3032::ac43:92ab"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3030::6815:4195"
+                }
+              ],
+              "ms": 72.0,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3030::6815:4195"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "AAAA",
+                  "ttl": 300,
+                  "data": "2606:4700:3032::ac43:92ab"
+                }
+              ],
+              "ms": 29.3,
+              "authority": []
+            },
+            "agree": true
+          },
+          "MX": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "MX",
+                  "ttl": 300,
+                  "data": "0 smtp.secureserver.net"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "MX",
+                  "ttl": 300,
+                  "data": "10 mailstore1.secureserver.net"
+                }
+              ],
+              "ms": 72.1,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "MX",
+                  "ttl": 300,
+                  "data": "0 smtp.secureserver.net"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "MX",
+                  "ttl": 300,
+                  "data": "10 mailstore1.secureserver.net"
+                }
+              ],
+              "ms": 23.9,
+              "authority": []
+            },
+            "agree": true
+          },
+          "NS": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "NS",
+                  "ttl": 86400,
+                  "data": "paul.ns.cloudflare.com"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "NS",
+                  "ttl": 86400,
+                  "data": "ruth.ns.cloudflare.com"
+                }
+              ],
+              "ms": 69.1,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "NS",
+                  "ttl": 21600,
+                  "data": "paul.ns.cloudflare.com"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "NS",
+                  "ttl": 21600,
+                  "data": "ruth.ns.cloudflare.com"
+                }
+              ],
+              "ms": 24.5,
+              "authority": []
+            },
+            "agree": true
+          },
+          "TXT": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "TXT",
+                  "ttl": 300,
+                  "data": "\"google-site-verification=g8l3qJZyGMrUWXFMJHO5QOlutqczI7cBZhabPnfFqvU\""
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "TXT",
+                  "ttl": 300,
+                  "data": "\"v=spf1 -all\""
+                }
+              ],
+              "ms": 69.5,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "TXT",
+                  "ttl": 300,
+                  "data": "v=spf1 -all"
+                },
+                {
+                  "name": "minewind.com",
+                  "type": "TXT",
+                  "ttl": 300,
+                  "data": "google-site-verification=g8l3qJZyGMrUWXFMJHO5QOlutqczI7cBZhabPnfFqvU"
+                }
+              ],
+              "ms": 26.1,
+              "authority": []
+            },
+            "agree": true
+          },
+          "SOA": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "SOA",
+                  "ttl": 1800,
+                  "data": "paul.ns.cloudflare.com. dns.cloudflare.com. 2422685236 10000 2400 604800 1800"
+                }
+              ],
+              "ms": 62.1,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "SOA",
+                  "ttl": 1800,
+                  "data": "paul.ns.cloudflare.com. dns.cloudflare.com. 2422685236 10000 2400 604800 1800"
+                }
+              ],
+              "ms": 25.5,
+              "authority": []
+            },
+            "agree": true
+          },
+          "HTTPS": {
+            "cloudflare": {
+              "source": "Cloudflare DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "HTTPS",
+                  "ttl": 300,
+                  "data": "1 . alpn=h3,h2 ipv4hint=104.21.65.149,172.67.146.171 ech=AEX+DQBBeAAgACA4oPQfvIsy6HEyYJs7nb0w9W+QjBi+t8HnqwXubxu6EgAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3030::6815:4195,2606:4700:3032::ac43:92ab"
+                }
+              ],
+              "ms": 43.6,
+              "authority": []
+            },
+            "google": {
+              "source": "Google DoH",
+              "status_code": 0,
+              "authenticated_data": false,
+              "answers": [
+                {
+                  "name": "minewind.com",
+                  "type": "HTTPS",
+                  "ttl": 300,
+                  "data": "1 . alpn=h3,h2 ipv4hint=104.21.65.149,172.67.146.171 ech=AEX+DQBBeAAgACA4oPQfvIsy6HEyYJs7nb0w9W+QjBi+t8HnqwXubxu6EgAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3030::6815:4195,2606:4700:3032::ac43:92ab"
+                }
+              ],
+              "ms": 26.0,
+              "authority": []
+            },
+            "agree": true
+          }
+        },
+        "conflicts": [],
+        "dnssec_ds_or_dnskey_present": false,
+        "resolver_authenticated_data_flag": false
+      }
+    },
+    "rdap": {
+      "section": "rdap",
+      "source": "rdap.org (IANA bootstrap redirect)",
+      "status": "ok",
+      "ms": 386.7,
+      "error": null,
+      "data": {
+        "handle": "1860035355_DOMAIN_COM-VRSN",
+        "ldh_name": "MINEWIND.COM",
+        "status": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "events": {
+          "registration": "2014-05-24T12:07:49Z",
+          "expiration": "2027-05-24T12:07:49Z",
+          "last changed": "2026-05-25T17:40:16Z",
+          "last update of RDAP database": "2026-12-17T06:01:45Z"
+        },
+        "entities": [
+          {
+            "roles": [
+              "registrar"
+            ],
+            "name": "GoDaddy.com, LLC",
+            "handle": "146"
+          }
+        ],
+        "nameservers": [
+          "PAUL.NS.CLOUDFLARE.COM",
+          "RUTH.NS.CLOUDFLARE.COM"
+        ],
+        "secure_dns": {
+          "delegationSigned": false
+        },
+        "start_address": null,
+        "end_address": null,
+        "ip_version": null,
+        "country": null,
+        "name": null,
+        "type": null,
+        "port43_whois": null
+      }
+    },
+    "reverse_dns": {
+      "section": "reverse_dns",
+      "source": "PTR via DoH + system resolver",
+      "status": "ok",
+      "ms": 59.1,
+      "error": null,
+      "data": {
+        "ptr_query": "149.65.21.104.in-addr.arpa",
+        "doh": {
+          "source": "Cloudflare DoH",
+          "status_code": 3,
+          "authenticated_data": false,
+          "answers": [],
+          "ms": 35.2,
+          "authority": [
+            "cruz.ns.cloudflare.com. dns.cloudflare.com. 2288625502 10000 2400 604800 3600"
+          ]
+        },
+        "system_resolver": "(herror)"
+      }
+    },
+    "ip_intelligence": {
+      "section": "ip_intelligence",
+      "source": "ip-api.com + ipwho.is + RDAP + PeeringDB (cross-check)",
+      "status": "ok",
+      "ms": 704.0,
+      "error": null,
+      "data": {
+        "ip": "104.21.65.149",
+        "asn": 13335,
+        "sources": {
+          "ip-api": {
+            "status": "success",
+            "country": "United States",
+            "countryCode": "US",
+            "regionName": "New Jersey",
+            "city": "Newark",
+            "zip": "07175",
+            "lat": 40.7357,
+            "lon": -74.1724,
+            "timezone": "America/New_York",
+            "isp": "Cloudflare, Inc.",
+            "org": "Cloudflare, Inc.",
+            "as": "AS13335 Cloudflare, Inc.",
+            "asname": "CLOUDFLARENET",
+            "reverse": "",
+            "mobile": false,
+            "proxy": false,
+            "hosting": true,
+            "query": "104.21.65.149"
+          },
+          "ipwho.is": {
+            "country": "United States",
+            "country_code": "US",
+            "region": "California",
+            "city": "San Francisco",
+            "latitude": 37.774926,
+            "longitude": -122.4194208,
+            "timezone": {
+              "id": "America/Los_Angeles",
+              "abbr": "PST",
+              "is_dst": false,
+              "offset": -28800,
+              "utc": "-08:00"
+            },
+            "isp": null,
+            "org": "Cloudflare, Inc.",
+            "asn": 13335,
+            "connection": {
+              "asn": 13335,
+              "org": "Cloudflare, Inc.",
+              "isp": "Cloudflare, Inc.",
+              "domain": "cloudflare.com"
+            },
+            "success": true,
+            "message": null
+          }
+        },
+        "peeringdb": {
+          "name": "Cloudflare",
+          "aka": "",
+          "website": "https://www.cloudflare.com",
+          "info_type": "Content",
+          "info_traffic": "",
+          "info_scope": "Global",
+          "policy_general": "Open",
+          "irr_as_set": "ARIN::AS13335:AS-CLOUDFLARE"
+        },
+        "conflicts": [
+          {
+            "field": "city",
+            "ip-api": "Newark",
+            "ipwho.is": "San Francisco"
+          }
+        ]
+      }
+    },
+    "tls": {
+      "section": "tls",
+      "source": "direct TLS handshake (ssl module)",
+      "status": "ok",
+      "ms": 64.2,
+      "error": null,
+      "data": {
+        "host": "minewind.com",
+        "ip": "104.21.65.149",
+        "port": 443,
+        "protocol": "TLSv1.3",
+        "cipher": [
+          "TLS_AES_256_GCM_SHA384",
+          "TLSv1.3",
+          256
+        ],
+        "alpn": null,
+        "handshake_ms": 60.4,
+        "chain_verified": true,
+        "verify_error": null,
+        "subject": {
+          "commonName": "minewind.com"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "Google Trust Services",
+          "commonName": "WE1"
+        },
+        "san_dns": [
+          "minewind.com",
+          "*.minewind.com"
+        ],
+        "san_count": 2,
+        "not_before": "Nov 15 23:48:03 2026 GMT",
+        "not_after": "Feb 14 00:47:58 2027 GMT",
+        "days_until_expiry": 58,
+        "serial": "5E7FBA4AACC645640E121732A0D85C9F",
+        "sha256_fingerprint": "fd058f6b14900ab5ec75130f82d4986938a85212f8b9b4c3ba7e35aef5ef3f1a",
+        "ocsp_uris": null,
+        "ca_issuers": [
+          "http://i.pki.goog/we1.crt"
+        ]
+      }
+    },
+    "ports": {
+      "section": "ports",
+      "source": "TCP connect only, 1.5s timeout, banner read on greeting ports",
+      "status": "ok",
+      "ms": 1504.4,
+      "error": null,
+      "data": {
+        "ip": "104.21.65.149",
+        "checked": 20,
+        "open": [
+          {
+            "port": 80,
+            "service": "http",
+            "state": "open",
+            "ms": 9.2,
+            "banner": null
+          },
+          {
+            "port": 443,
+            "service": "https",
+            "state": "open",
+            "ms": 8.7,
+            "banner": null
+          },
+          {
+            "port": 8080,
+            "service": "http-alt",
+            "state": "open",
+            "ms": 10.8,
+            "banner": null
+          },
+          {
+            "port": 8443,
+            "service": "https-alt",
+            "state": "open",
+            "ms": 8.6,
+            "banner": null
+          }
+        ],
+        "all": [
+          {
+            "port": 21,
+            "service": "ftp",
+            "state": "closed/filtered",
+            "ms": 1501.9,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 22,
+            "service": "ssh",
+            "state": "closed/filtered",
+            "ms": 1502.0,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 23,
+            "service": "telnet",
+            "state": "closed/filtered",
+            "ms": 1502.0,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 25,
+            "service": "smtp",
+            "state": "closed/filtered",
+            "ms": 1502.0,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 53,
+            "service": "dns",
+            "state": "closed/filtered",
+            "ms": 1501.5,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 80,
+            "service": "http",
+            "state": "open",
+            "ms": 9.2,
+            "banner": null
+          },
+          {
+            "port": 110,
+            "service": "pop3",
+            "state": "closed/filtered",
+            "ms": 1501.3,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 143,
+            "service": "imap",
+            "state": "closed/filtered",
+            "ms": 1501.5,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 443,
+            "service": "https",
+            "state": "open",
+            "ms": 8.7,
+            "banner": null
+          },
+          {
+            "port": 465,
+            "service": "smtps",
+            "state": "closed/filtered",
+            "ms": 1501.4,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 587,
+            "service": "submission",
+            "state": "closed/filtered",
+            "ms": 1501.3,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 993,
+            "service": "imaps",
+            "state": "closed/filtered",
+            "ms": 1501.5,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 995,
+            "service": "pop3s",
+            "state": "closed/filtered",
+            "ms": 1501.0,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 3306,
+            "service": "mysql",
+            "state": "closed/filtered",
+            "ms": 1501.2,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 3389,
+            "service": "rdp",
+            "state": "closed/filtered",
+            "ms": 1501.2,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 5432,
+            "service": "postgres",
+            "state": "closed/filtered",
+            "ms": 1501.6,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 6379,
+            "service": "redis",
+            "state": "closed/filtered",
+            "ms": 1501.5,
+            "error": "TimeoutError"
+          },
+          {
+            "port": 8080,
+            "service": "http-alt",
+            "state": "open",
+            "ms": 10.8,
+            "banner": null
+          },
+          {
+            "port": 8443,
+            "service": "https-alt",
+            "state": "open",
+            "ms": 8.6,
+            "banner": null
+          },
+          {
+            "port": 27017,
+            "service": "mongodb",
+            "state": "closed/filtered",
+            "ms": 1501.2,
+            "error": "TimeoutError"
+          }
+        ]
+      }
+    },
+    "blocklists": {
+      "section": "blocklists",
+      "source": "DNSBL via DoH (A query on reversed IP)",
+      "status": "ok",
+      "ms": 150.1,
+      "error": null,
+      "data": {
+        "ip": "104.21.65.149",
+        "results": [
+          {
+            "list": "zen.spamhaus.org",
+            "listed": false,
+            "status": "inconclusive",
+            "codes": [
+              "127.255.255.254"
+            ],
+            "note": "DNSBL returned error code(s) 127.255.255.254 (127.255.255.0/24 = query blocked/error, not a listing)",
+            "error": null
+          },
+          {
+            "list": "bl.spamcop.net",
+            "listed": false,
+            "status": "not_listed",
+            "codes": [],
+            "note": null,
+            "error": null
+          },
+          {
+            "list": "b.barracudacentral.org",
+            "listed": false,
+            "status": "not_listed",
+            "codes": [],
+            "note": null,
+            "error": null
+          },
+          {
+            "list": "dnsbl.sorbs.net",
+            "listed": false,
+            "status": "not_listed",
+            "codes": [],
+            "note": null,
+            "error": null
+          },
+          {
+            "list": "cbl.abuseat.org",
+            "listed": false,
+            "status": "inconclusive",
+            "codes": [
+              "127.255.255.254"
+            ],
+            "note": "DNSBL returned error code(s) 127.255.255.254 (127.255.255.0/24 = query blocked/error, not a listing)",
+            "error": null
+          }
+        ],
+        "listed_on": [],
+        "inconclusive_on": [
+          "zen.spamhaus.org",
+          "cbl.abuseat.org"
+        ]
+      }
+    },
+    "reachability": {
+      "section": "reachability",
+      "source": "TCP connect :443",
+      "status": "ok",
+      "data": {
+        "104.21.65.149": {
+          "tcp443": "open",
+          "ms": 8.7
+        },
+        "172.67.146.171": {
+          "tcp443": "open",
+          "ms": 16.8
+        },
+        "2606:4700:3032::ac43:92ab": {
+          "tcp443": "OSError",
+          "ms": 0.1
+        },
+        "2606:4700:3030::6815:4195": {
+          "tcp443": "OSError",
+          "ms": 0.0
+        }
+      }
+    },
+    "http": {
+      "section": "http",
+      "source": "direct HTTP + HTTPS probes",
+      "status": "ok",
+      "ms": 1566.0,
+      "error": null,
+      "data": {
+        "https": {
+          "chain": [
+            {
+              "url": "https://minewind.com/",
+              "status": 200,
+              "ms": 425.5,
+              "location": null,
+              "server": "cloudflare"
+            }
+          ],
+          "final": {
+            "url": "https://minewind.com/",
+            "status": 200,
+            "headers": {
+              "Date": "Thu, 17 Dec 2026 06:02:07 GMT",
+              "Content-Type": "text/html; charset=UTF-8",
+              "Transfer-Encoding": "chunked",
+              "Connection": "close",
+              "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=qH51SNJg%2BASYyMt2RGXSeV1EBv89U%2BVTUWYeEezloLz0NWhChlaM5L%2BssHyxSmzguDAtuRHcD0KZPoo8yhhk728noi1rYxWTCpiKRJoON2Rad8ExQOe%2FBpF0OMo52k8%3D\"}]}",
+              "permissions-policy": "geolocation=(), microphone=(), camera=()",
+              "referrer-policy": "strict-origin-when-cross-origin",
+              "Server": "cloudflare",
+              "strict-transport-security": "max-age=300",
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "SAMEORIGIN",
+              "cf-cache-status": "DYNAMIC",
+              "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+              "vary": "accept-encoding",
+              "Server-Timing": "cfEdge;dur=44,cfOrigin;dur=283",
+              "CF-RAY": "a6b3b7930d1e13e6-LAX",
+              "alt-svc": "h3=\":443\"; ma=86400"
+            },
+            "security_headers": {
+              "strict-transport-security": "max-age=300",
+              "content-security-policy": null,
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "SAMEORIGIN",
+              "referrer-policy": "strict-origin-when-cross-origin",
+              "permissions-policy": "geolocation=(), microphone=(), camera=()",
+              "cross-origin-opener-policy": null,
+              "cross-origin-resource-policy": null,
+              "x-xss-protection": null
+            },
+            "security_headers_present": [
+              "strict-transport-security",
+              "x-content-type-options",
+              "x-frame-options",
+              "referrer-policy",
+              "permissions-policy"
+            ],
+            "cookies_sample": [],
+            "content_type": "text/html; charset=UTF-8",
+            "content_length": 106371,
+            "title": "Minewind | Next Generation Minecraft 2026",
+            "meta": {
+              "viewport": "width=device-width, initial-scale=1",
+              "robots": "max-image-preview:large",
+              "description": "Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!",
+              "og:type": "website",
+              "og:site_name": "Minewind",
+              "og:title": "Minewind | Next Generation Minecraft 2026",
+              "og:url": "https://minewind.com/",
+              "og:description": "Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!",
+              "twitter:card": "summary",
+              "twitter:title": "Minewind | Next Generation Minecraft 2026",
+              "twitter:description": "Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!",
+              "generator": "Powered by Slider Revolution 6.7.58 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface.",
+              "msapplication-tileimage": "https://minewind.com/wp-content/uploads/2026/10/cropped-favicon_now_metal_one-1-300x300.gif"
+            },
+            "generator": "Powered by Slider Revolution 6.7.58 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface.",
+            "tech_hints": [
+              "cloudflare",
+              "google",
+              "wordpress"
+            ],
+            "links": 20,
+            "forms": 1,
+            "scripts": 26
+          }
+        },
+        "http": {
+          "chain": [
+            {
+              "url": "http://minewind.com/",
+              "status": 301,
+              "ms": 113.1,
+              "location": "https://minewind.com/",
+              "server": "cloudflare"
+            },
+            {
+              "url": "https://minewind.com/",
+              "status": 200,
+              "ms": 255.1,
+              "location": null,
+              "server": "cloudflare"
+            }
+          ],
+          "final": {
+            "url": "https://minewind.com/",
+            "status": 200,
+            "headers": {
+              "Date": "Thu, 17 Dec 2026 06:02:07 GMT",
+              "Content-Type": "text/html; charset=UTF-8",
+              "Transfer-Encoding": "chunked",
+              "Connection": "close",
+              "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0NH%2FQq%2F34HsdS5jMggBHdJOtrXFToj6aTMwGZ6VKEQJXDrBVyUzgLXmKzC4TIcg8g0GdIa%2FJRw%2B%2BHX%2B0Kq7FQuInX5sL0H3hZMhhbIfB8n6IF24SpVgIvcMHGTzFOUY%3D\"}]}",
+              "permissions-policy": "geolocation=(), microphone=(), camera=()",
+              "referrer-policy": "strict-origin-when-cross-origin",
+              "Server": "cloudflare",
+              "strict-transport-security": "max-age=300",
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "SAMEORIGIN",
+              "cf-cache-status": "DYNAMIC",
+              "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+              "vary": "accept-encoding",
+              "Server-Timing": "cfEdge;dur=29,cfOrigin;dur=158",
+              "CF-RAY": "a6b3b7963b4b73d0-LAX",
+              "alt-svc": "h3=\":443\"; ma=86400"
+            },
+            "security_headers": {
+              "strict-transport-security": "max-age=300",
+              "content-security-policy": null,
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "SAMEORIGIN",
+              "referrer-policy": "strict-origin-when-cross-origin",
+              "permissions-policy": "geolocation=(), microphone=(), camera=()",
+              "cross-origin-opener-policy": null,
+              "cross-origin-resource-policy": null,
+              "x-xss-protection": null
+            },
+            "security_headers_present": [
+              "strict-transport-security",
+              "x-content-type-options",
+              "x-frame-options",
+              "referrer-policy",
+              "permissions-policy"
+            ],
+            "cookies_sample": [],
+            "content_type": "text/html; charset=UTF-8",
+            "content_length": 106371,
+            "title": "Minewind | Next Generation Minecraft 2026",
+            "meta": {
+              "viewport": "width=device-width, initial-scale=1",
+              "robots": "max-image-preview:large",
+              "description": "Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!",
+              "og:type": "website",
+              "og:site_name": "Minewind",
+              "og:title": "Minewind | Next Generation Minecraft 2026",
+              "og:url": "https://minewind.com/",
+              "og:description": "Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!",
+              "twitter:card": "summary",
+              "twitter:title": "Minewind | Next Generation Minecraft 2026",
+              "twitter:description": "Battle cursed boss monsters. Craft mythical items from thousands of combinations. Venture the infinite world, meet new friends and brave the unknown!",
+              "generator": "Powered by Slider Revolution 6.7.58 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface.",
+              "msapplication-tileimage": "https://minewind.com/wp-content/uploads/2026/10/cropped-favicon_now_metal_one-1-300x300.gif"
+            },
+            "generator": "Powered by Slider Revolution 6.7.58 - responsive, Mobile-Friendly Slider Plugin for WordPress with comfortable drag and drop interface.",
+            "tech_hints": [
+              "cloudflare",
+              "google",
+              "wordpress"
+            ],
+            "links": 20,
+            "forms": 1,
+            "scripts": 26
+          }
+        },
+        "robots.txt": {
+          "status": 200,
+          "error": null,
+          "excerpt": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://minewind.com/sitemap.xml\n"
+        },
+        "sitemap.xml": {
+          "status": 200,
+          "error": null,
+          "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://minewind.com/</loc></url>\n<url><loc>https://minewind.com/changelog/</loc><lastmod>2026-10-17T05:26:06Z</lastmod></url>\n<url><loc>https://minewind.com/play/</loc><lastmod>2026-10-15T02:09:07Z</lastmod></url>\n<url><loc>https://minewind.com/vote/</loc><lastmod>2026-10-17T09:37:59Z</lastmod></url>\n<url><loc>https://minewind.com/clans/</loc><lastmod>2025-07-31T20:18:14Z</lastmod></url>\n<url><loc>https://minewind.com/blacksmiths-anvil/</loc><lastmod>2025-07-31T01:39:07Z</lastmod></ur"
+        },
+        ".well-known/security.txt": {
+          "status": 404,
+          "error": null,
+          "excerpt": null
+        }
+      }
+    },
+    "certificate_transparency": {
+      "section": "certificate_transparency",
+      "source": "crt.sh (timed out) -> Cert Spotter fallback",
+      "status": "ok",
+      "ms": 1007.2,
+      "error": null,
+      "data": {
+        "certificates": 11,
+        "unique_names": 3,
+        "subdomains": [
+          "donate.minewind.com",
+          "store.minewind.com"
+        ],
+        "subdomains_resolving_sample": {
+          "donate.minewind.com": [
+            "store.minewind.com.",
+            "bfcc9f75.webstore.tebex.io.",
+            "104.18.37.189",
+            "172.64.150.67"
+          ],
+          "store.minewind.com": [
+            "bfcc9f75.webstore.tebex.io.",
+            "104.18.37.189",
+            "172.64.150.67"
+          ]
+        },
+        "issuers": {
+          "?": 11
+        },
+        "latest_not_after": "2027-02-14T00:47:58Z"
+      }
+    },
+    "email_security": {
+      "section": "email_security",
+      "source": "SPF/DMARC/DKIM-selector/MTA-STS via DoH",
+      "status": "ok",
+      "ms": 225.5,
+      "error": null,
+      "data": {
+        "mx": [
+          "0 smtp.secureserver.net",
+          "10 mailstore1.secureserver.net"
+        ],
+        "spf": [
+          "v=spf1 -all"
+        ],
+        "dmarc": [
+          "v=DMARC1; p=none"
+        ],
+        "dmarc_valid": true,
+        "dmarc_issue": null,
+        "dkim_selectors_found": {},
+        "dkim_empty_or_revoked": {},
+        "dkim_wildcard": false,
+        "dkim_wildcard_record": null,
+        "dkim_note": null,
+        "mta_sts": [],
+        "tls_rpt": [],
+        "verdict": {
+          "spf": true,
+          "dmarc": true,
+          "dkim_any_selector": false
+        }
+      }
+    },
+    "reputation_archive": {
+      "section": "reputation_archive",
+      "source": "Wayback Machine availability + URLScan search (keyless)",
+      "status": "ok",
+      "ms": 839.3,
+      "error": null,
+      "data": {
+        "wayback": {
+          "closest": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20261018130854/https://minewind.com/",
+            "timestamp": "20261018130854"
+          }
+        },
+        "urlscan_recent": [],
+        "urlscan_error": "bad JSON (HTTP 429): Expecting value: line 1 column 1 (char 0)",
+        "urlscan_total": null
+      }
+    }
+  },
+  "resolved_ips": [
+    "104.21.65.149",
+    "172.67.146.171",
+    "2606:4700:3032::ac43:92ab",
+    "2606:4700:3030::6815:4195"
+  ],
+  "ipv4": [
+    "104.21.65.149",
+    "172.67.146.171"
+  ],
+  "ipv6": [
+    "2606:4700:3032::ac43:92ab",
+    "2606:4700:3030::6815:4195"
+  ],
+  "conflicts": [
+    {
+      "section": "ip_intelligence",
+      "field": "city",
+      "ip-api": "Newark",
+      "ipwho.is": "San Francisco"
+    }
+  ],
+  "duration_ms": 6706.5
+}

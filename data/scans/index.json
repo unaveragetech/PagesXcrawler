@@ -1,5 +1,12 @@
 [
   {
+    "target": "minewind.com",
+    "kind": "domain",
+    "scanned_at": "2026-12-17T06:02:04.041868+00:00",
+    "file": "20261217T060210Z-minewind-com.json",
+    "blocked": null
+  },
+  {
     "target": "tokenbroker.org",
     "kind": "domain",
     "scanned_at": "2026-12-17T05:58:26.850295+00:00",
