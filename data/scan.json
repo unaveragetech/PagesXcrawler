@@ -10,14 +10,14 @@
     "scheme": null,
     "path": null
   },
-  "scanned_at": "2026-12-17T05:41:18.485620+00:00",
+  "scanned_at": "2026-12-17T05:41:51.558845+00:00",
   "scanner": "PagesXcrawler scanner.py",
   "sections": {
     "dns": {
       "section": "dns",
       "source": "Cloudflare DoH + Google DoH (cross-check)",
       "status": "ok",
-      "ms": 148.7,
+      "ms": 152.8,
       "error": null,
       "data": {
         "records": {
@@ -30,17 +30,17 @@
                 {
                   "name": "example.com",
                   "type": "A",
-                  "ttl": 236,
+                  "ttl": 71,
                   "data": "172.66.147.243"
                 },
                 {
                   "name": "example.com",
                   "type": "A",
-                  "ttl": 236,
+                  "ttl": 71,
                   "data": "104.20.23.154"
                 }
               ],
-              "ms": 54.5,
+              "ms": 57.6,
               "authority": []
             },
             "google": {
@@ -52,16 +52,16 @@
                   "name": "example.com",
                   "type": "A",
                   "ttl": 300,
-                  "data": "104.20.23.154"
+                  "data": "172.66.147.243"
                 },
                 {
                   "name": "example.com",
                   "type": "A",
                   "ttl": 300,
-                  "data": "172.66.147.243"
+                  "data": "104.20.23.154"
                 }
               ],
-              "ms": 37.1,
+              "ms": 32.9,
               "authority": []
             },
             "agree": true
@@ -75,17 +75,17 @@
                 {
                   "name": "example.com",
                   "type": "AAAA",
-                  "ttl": 92,
+                  "ttl": 68,
                   "data": "2606:4700:10::ac42:93f3"
                 },
                 {
                   "name": "example.com",
                   "type": "AAAA",
-                  "ttl": 92,
+                  "ttl": 68,
                   "data": "2606:4700:10::6814:179a"
                 }
               ],
-              "ms": 54.5,
+              "ms": 55.4,
               "authority": []
             },
             "google": {
@@ -97,16 +97,16 @@
                   "name": "example.com",
                   "type": "AAAA",
                   "ttl": 300,
-                  "data": "2606:4700:10::ac42:93f3"
+                  "data": "2606:4700:10::6814:179a"
                 },
                 {
                   "name": "example.com",
                   "type": "AAAA",
                   "ttl": 300,
-                  "data": "2606:4700:10::6814:179a"
+                  "data": "2606:4700:10::ac42:93f3"
                 }
               ],
-              "ms": 35.6,
+              "ms": 34.9,
               "authority": []
             },
             "agree": true
@@ -120,11 +120,11 @@
                 {
                   "name": "example.com",
                   "type": "MX",
-                  "ttl": 300,
+                  "ttl": 267,
                   "data": "0 "
                 }
               ],
-              "ms": 55.7,
+              "ms": 56.4,
               "authority": []
             },
             "google": {
@@ -135,11 +135,11 @@
                 {
                   "name": "example.com",
                   "type": "MX",
-                  "ttl": 1,
+                  "ttl": 191,
                   "data": "0 "
                 }
               ],
-              "ms": 28.4,
+              "ms": 27.2,
               "authority": []
             },
             "agree": true
@@ -153,17 +153,17 @@
                 {
                   "name": "example.com",
                   "type": "NS",
-                  "ttl": 85255,
+                  "ttl": 86400,
                   "data": "hera.ns.cloudflare.com"
                 },
                 {
                   "name": "example.com",
                   "type": "NS",
-                  "ttl": 85255,
+                  "ttl": 86400,
                   "data": "elliott.ns.cloudflare.com"
                 }
               ],
-              "ms": 54.6,
+              "ms": 70.3,
               "authority": []
             },
             "google": {
@@ -184,7 +184,7 @@
                   "data": "elliott.ns.cloudflare.com"
                 }
               ],
-              "ms": 35.1,
+              "ms": 47.1,
               "authority": []
             },
             "agree": true
@@ -208,7 +208,7 @@
                   "data": "\"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9\""
                 }
               ],
-              "ms": 57.2,
+              "ms": 53.9,
               "authority": []
             },
             "google": {
@@ -229,7 +229,7 @@
                   "data": "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
                 }
               ],
-              "ms": 29.8,
+              "ms": 28.2,
               "authority": []
             },
             "agree": true
@@ -247,7 +247,7 @@
                   "data": "elliott.ns.cloudflare.com. dns.cloudflare.com. 2422151317 10000 2400 604800 1800"
                 }
               ],
-              "ms": 54.2,
+              "ms": 51.1,
               "authority": []
             },
             "google": {
@@ -258,11 +258,11 @@
                 {
                   "name": "example.com",
                   "type": "SOA",
-                  "ttl": 452,
+                  "ttl": 419,
                   "data": "elliott.ns.cloudflare.com. dns.cloudflare.com. 2422151317 10000 2400 604800 1800"
                 }
               ],
-              "ms": 24.8,
+              "ms": 25.7,
               "authority": []
             },
             "agree": true
@@ -276,11 +276,11 @@
                 {
                   "name": "example.com",
                   "type": "HTTPS",
-                  "ttl": 144,
+                  "ttl": 223,
                   "data": "1 . alpn=h3,h2 ipv4hint=104.20.23.154,172.66.147.243 ipv6hint=2606:4700:10::6814:179a,2606:4700:10::ac42:93f3"
                 }
               ],
-              "ms": 24.4,
+              "ms": 22.4,
               "authority": []
             },
             "google": {
@@ -295,7 +295,7 @@
                   "data": "1 . alpn=h3,h2 ipv4hint=104.20.23.154,172.66.147.243 ipv6hint=2606:4700:10::6814:179a,2606:4700:10::ac42:93f3"
                 }
               ],
-              "ms": 27.0,
+              "ms": 30.5,
               "authority": []
             },
             "agree": true
@@ -313,7 +313,7 @@
                   "data": "2371 13 2 c988ec423e3880eb8dd8a46fe06ca230ee23f35b578d64e78b29c3e1c83d245a"
                 }
               ],
-              "ms": 25.7,
+              "ms": 33.4,
               "authority": []
             },
             "google": {
@@ -324,11 +324,11 @@
                 {
                   "name": "example.com",
                   "type": "DS",
-                  "ttl": 15396,
+                  "ttl": 15363,
                   "data": "2371 13 2 C988EC423E3880EB8DD8A46FE06CA230EE23F35B578D64E78B29C3E1C83D245A"
                 }
               ],
-              "ms": 32.3,
+              "ms": 25.7,
               "authority": []
             },
             "agree": true
@@ -342,29 +342,29 @@
                 {
                   "name": "example.com",
                   "type": "DNSKEY",
-                  "ttl": 1996,
+                  "ttl": 21,
                   "data": "256 3 13 MjyZielP0GqniI1+j+wAG/3t0ImDDIlj1CxR0oobkZQHSKH2Fqx6tm2NcYu57POJ83SzCWLkqIjZHS1mh5wbaw=="
                 },
                 {
                   "name": "example.com",
                   "type": "DNSKEY",
-                  "ttl": 1996,
+                  "ttl": 21,
                   "data": "256 3 13 kxipjoIbNZDsWqEKaYaGq6fM/XThrRp1ue6AV9R/n3eWxpGCeCWJb47PEEEj/Q6VAYFW/7UFo5mXoZfxKYZa3A=="
                 },
                 {
                   "name": "example.com",
                   "type": "DNSKEY",
-                  "ttl": 1996,
+                  "ttl": 21,
                   "data": "256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA=="
                 },
                 {
                   "name": "example.com",
                   "type": "DNSKEY",
-                  "ttl": 1996,
+                  "ttl": 21,
                   "data": "257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0dxCjjnopKl+GqJxpVXckHAeF+KkxLbxILfDLUT0rAK9iUzy1L53eKGQ=="
                 }
               ],
-              "ms": 23.7,
+              "ms": 31.4,
               "authority": []
             },
             "google": {
@@ -375,29 +375,29 @@
                 {
                   "name": "example.com",
                   "type": "DNSKEY",
-                  "ttl": 1200,
-                  "data": "257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0dxCjjnopKl+GqJxpVXckHAeF+KkxLbxILfDLUT0rAK9iUzy1L53eKGQ=="
-                },
-                {
-                  "name": "example.com",
-                  "type": "DNSKEY",
-                  "ttl": 1200,
+                  "ttl": 1167,
                   "data": "256 3 13 MjyZielP0GqniI1+j+wAG/3t0ImDDIlj1CxR0oobkZQHSKH2Fqx6tm2NcYu57POJ83SzCWLkqIjZHS1mh5wbaw=="
                 },
                 {
                   "name": "example.com",
                   "type": "DNSKEY",
-                  "ttl": 1200,
-                  "data": "256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA=="
+                  "ttl": 1167,
+                  "data": "257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0dxCjjnopKl+GqJxpVXckHAeF+KkxLbxILfDLUT0rAK9iUzy1L53eKGQ=="
                 },
                 {
                   "name": "example.com",
                   "type": "DNSKEY",
-                  "ttl": 1200,
+                  "ttl": 1167,
                   "data": "256 3 13 kxipjoIbNZDsWqEKaYaGq6fM/XThrRp1ue6AV9R/n3eWxpGCeCWJb47PEEEj/Q6VAYFW/7UFo5mXoZfxKYZa3A=="
+                },
+                {
+                  "name": "example.com",
+                  "type": "DNSKEY",
+                  "ttl": 1167,
+                  "data": "256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA=="
                 }
               ],
-              "ms": 24.5,
+              "ms": 24.0,
               "authority": []
             },
             "agree": true
@@ -412,7 +412,7 @@
       "section": "rdap",
       "source": "rdap.org (IANA bootstrap redirect)",
       "status": "ok",
-      "ms": 113.6,
+      "ms": 245.9,
       "error": null,
       "data": {
         "handle": "2336799_DOMAIN_COM-VRSN",
@@ -426,7 +426,7 @@
           "registration": "1995-08-14T04:00:00Z",
           "expiration": "2027-08-13T04:00:00Z",
           "last changed": "2026-08-14T08:01:43Z",
-          "last update of RDAP database": "2026-12-17T05:41:00Z"
+          "last update of RDAP database": "2026-12-17T05:41:30Z"
         },
         "entities": [
           {
@@ -465,7 +465,7 @@
       "section": "reverse_dns",
       "source": "PTR via DoH + system resolver",
       "status": "ok",
-      "ms": 37.8,
+      "ms": 39.9,
       "error": null,
       "data": {
         "ptr_query": "243.147.66.172.in-addr.arpa",
@@ -474,7 +474,7 @@
           "status_code": 3,
           "authenticated_data": false,
           "answers": [],
-          "ms": 24.3,
+          "ms": 28.4,
           "authority": [
             "cruz.ns.cloudflare.com. dns.cloudflare.com. 2366145569 10000 2400 604800 1800"
           ]
@@ -486,7 +486,7 @@
       "section": "ip_intelligence",
       "source": "ip-api.com + ipwho.is + RDAP + PeeringDB (cross-check)",
       "status": "ok",
-      "ms": 456.2,
+      "ms": 694.3,
       "error": null,
       "data": {
         "ip": "172.66.147.243",
@@ -562,7 +562,7 @@
       "section": "tls",
       "source": "direct TLS handshake (ssl module)",
       "status": "ok",
-      "ms": 49.4,
+      "ms": 77.3,
       "error": null,
       "data": {
         "host": "example.com",
@@ -575,27 +575,40 @@
           256
         ],
         "alpn": null,
-        "handshake_ms": 45.6,
+        "handshake_ms": 72.5,
         "chain_verified": true,
         "verify_error": null,
-        "subject": {},
-        "issuer": {},
-        "san_dns": [],
-        "san_count": 0,
-        "not_before": null,
-        "not_after": null,
-        "days_until_expiry": null,
-        "serial": null,
+        "subject": {
+          "commonName": "example.com"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "SSL Corporation",
+          "commonName": "Cloudflare TLS Issuing ECC CA 3"
+        },
+        "san_dns": [
+          "example.com",
+          "*.example.com"
+        ],
+        "san_count": 2,
+        "not_before": "Nov 24 23:48:34 2026 GMT",
+        "not_after": "Feb 22 23:53:08 2027 GMT",
+        "days_until_expiry": 67,
+        "serial": "77288510DF7E2B1D5B1EBC349A11DB61",
         "sha256_fingerprint": "56986996436e5efd8e9355479c92c97ac3a5c1d25699783239674cb44d0c5220",
-        "ocsp_uris": null,
-        "ca_issuers": null
+        "ocsp_uris": [
+          "http://o.cf-i.ssl.com"
+        ],
+        "ca_issuers": [
+          "http://i.cf-i.ssl.com/Cloudflare-TLS-I-E3.cer"
+        ]
       }
     },
     "ports": {
       "section": "ports",
       "source": "TCP connect only, 1.5s timeout, banner read on greeting ports",
       "status": "ok",
-      "ms": 1506.8,
+      "ms": 1505.5,
       "error": null,
       "data": {
         "ip": "172.66.147.243",
@@ -605,28 +618,28 @@
             "port": 80,
             "service": "http",
             "state": "open",
-            "ms": 6.5,
+            "ms": 8.6,
             "banner": null
           },
           {
             "port": 443,
             "service": "https",
             "state": "open",
-            "ms": 6.3,
+            "ms": 8.1,
             "banner": null
           },
           {
             "port": 8080,
             "service": "http-alt",
             "state": "open",
-            "ms": 6.4,
+            "ms": 5.9,
             "banner": null
           },
           {
             "port": 8443,
             "service": "https-alt",
             "state": "open",
-            "ms": 5.5,
+            "ms": 11.0,
             "banner": null
           }
         ],
@@ -635,14 +648,14 @@
             "port": 21,
             "service": "ftp",
             "state": "closed/filtered",
-            "ms": 1502.2,
+            "ms": 1502.9,
             "error": "TimeoutError"
           },
           {
             "port": 22,
             "service": "ssh",
             "state": "closed/filtered",
-            "ms": 1501.9,
+            "ms": 1502.0,
             "error": "TimeoutError"
           },
           {
@@ -656,28 +669,28 @@
             "port": 25,
             "service": "smtp",
             "state": "closed/filtered",
-            "ms": 1501.9,
+            "ms": 1502.0,
             "error": "TimeoutError"
           },
           {
             "port": 53,
             "service": "dns",
             "state": "closed/filtered",
-            "ms": 1501.9,
+            "ms": 1502.0,
             "error": "TimeoutError"
           },
           {
             "port": 80,
             "service": "http",
             "state": "open",
-            "ms": 6.5,
+            "ms": 8.6,
             "banner": null
           },
           {
             "port": 110,
             "service": "pop3",
             "state": "closed/filtered",
-            "ms": 1501.4,
+            "ms": 1501.7,
             "error": "TimeoutError"
           },
           {
@@ -691,84 +704,84 @@
             "port": 443,
             "service": "https",
             "state": "open",
-            "ms": 6.3,
+            "ms": 8.1,
             "banner": null
           },
           {
             "port": 465,
             "service": "smtps",
             "state": "closed/filtered",
-            "ms": 1501.2,
+            "ms": 1501.3,
             "error": "TimeoutError"
           },
           {
             "port": 587,
             "service": "submission",
             "state": "closed/filtered",
-            "ms": 1501.0,
+            "ms": 1500.9,
             "error": "TimeoutError"
           },
           {
             "port": 993,
             "service": "imaps",
             "state": "closed/filtered",
-            "ms": 1500.9,
+            "ms": 1501.1,
             "error": "TimeoutError"
           },
           {
             "port": 995,
             "service": "pop3s",
             "state": "closed/filtered",
-            "ms": 1500.7,
+            "ms": 1501.8,
             "error": "TimeoutError"
           },
           {
             "port": 3306,
             "service": "mysql",
             "state": "closed/filtered",
-            "ms": 1502.4,
+            "ms": 1501.6,
             "error": "TimeoutError"
           },
           {
             "port": 3389,
             "service": "rdp",
             "state": "closed/filtered",
-            "ms": 1502.3,
+            "ms": 1501.6,
             "error": "TimeoutError"
           },
           {
             "port": 5432,
             "service": "postgres",
             "state": "closed/filtered",
-            "ms": 1501.2,
+            "ms": 1501.3,
             "error": "TimeoutError"
           },
           {
             "port": 6379,
             "service": "redis",
             "state": "closed/filtered",
-            "ms": 1501.0,
+            "ms": 1501.2,
             "error": "TimeoutError"
           },
           {
             "port": 8080,
             "service": "http-alt",
             "state": "open",
-            "ms": 6.4,
+            "ms": 5.9,
             "banner": null
           },
           {
             "port": 8443,
             "service": "https-alt",
             "state": "open",
-            "ms": 5.5,
+            "ms": 11.0,
             "banner": null
           },
           {
             "port": 27017,
             "service": "mongodb",
             "state": "closed/filtered",
-            "ms": 1501.0,
+            "ms": 1500.8,
             "error": "TimeoutError"
           }
         ]
@@ -778,7 +791,7 @@
       "section": "blocklists",
       "source": "DNSBL via DoH (A query on reversed IP)",
       "status": "ok",
-      "ms": 49.1,
+      "ms": 37.1,
       "error": null,
       "data": {
         "ip": "172.66.147.243",
@@ -831,11 +844,11 @@
       "data": {
         "172.66.147.243": {
           "tcp443": "open",
-          "ms": 6.6
+          "ms": 11.3
         },
         "104.20.23.154": {
           "tcp443": "open",
-          "ms": 5.8
+          "ms": 5.7
         },
         "2606:4700:10::ac42:93f3": {
           "tcp443": "OSError",
@@ -851,7 +864,7 @@
       "section": "http",
       "source": "direct HTTP + HTTPS probes",
       "status": "ok",
-      "ms": 167.3,
+      "ms": 156.6,
       "error": null,
       "data": {
         "https": {
@@ -859,7 +872,7 @@
             {
               "url": "https://example.com/",
               "status": 200,
-              "ms": 44.8,
+              "ms": 34.3,
               "location": null,
               "server": "cloudflare"
             }
@@ -868,7 +881,7 @@
             "url": "https://example.com/",
             "status": 200,
             "headers": {
-              "Date": "Thu, 17 Dec 2026 05:41:20 GMT",
+              "Date": "Thu, 17 Dec 2026 05:41:54 GMT",
               "Content-Type": "text/html; charset=utf-8",
               "Transfer-Encoding": "chunked",
               "Connection": "close",
@@ -876,9 +889,9 @@
               "last-modified": "Sat, 12 Dec 2026 13:58:34 GMT",
               "allow": "GET, HEAD",
               "Accept-Ranges": "bytes",
-              "Age": "2",
+              "Age": "8",
               "cf-cache-status": "HIT",
-              "CF-RAY": "a6b39925990c056b-IAD",
+              "CF-RAY": "a6b399f6bfe481af-IAD",
               "alt-svc": "h3=\":443\"; ma=86400"
             },
             "security_headers": {
@@ -912,7 +925,7 @@
             {
               "url": "http://example.com/",
               "status": 200,
-              "ms": 18.2,
+              "ms": 21.4,
               "location": null,
               "server": "cloudflare"
             }
@@ -921,7 +934,7 @@
             "url": "http://example.com/",
             "status": 200,
             "headers": {
-              "Date": "Thu, 17 Dec 2026 05:41:20 GMT",
+              "Date": "Thu, 17 Dec 2026 05:41:54 GMT",
               "Content-Type": "text/html; charset=utf-8",
               "Transfer-Encoding": "chunked",
               "Connection": "close",
@@ -929,9 +942,9 @@
               "Last-Modified": "Thu, 10 Dec 2026 21:00:20 GMT",
               "Allow": "GET, HEAD",
               "Accept-Ranges": "bytes",
-              "Age": "1",
+              "Age": "5",
               "cf-cache-status": "HIT",
-              "CF-RAY": "a6b39925c9bbf6c2-IAD",
+              "CF-RAY": "a6b399f6ec9f0cf6-IAD",
               "alt-svc": "h3=\":443\"; ma=86400"
             },
             "security_headers": {
@@ -979,17 +992,28 @@
     },
     "certificate_transparency": {
       "section": "certificate_transparency",
-      "source": "crt.sh",
-      "status": "error",
-      "ms": 500.3,
-      "error": "bad JSON (HTTP 502): Expecting value: line 1 column 1 (char 0)",
-      "data": null
+      "source": "crt.sh (timed out) -> Cert Spotter fallback",
+      "status": "ok",
+      "ms": 8505.1,
+      "error": null,
+      "data": {
+        "certificates": 17,
+        "unique_names": 2,
+        "subdomains": [
+          "emudhra-lab.example.com"
+        ],
+        "subdomains_resolving_sample": {},
+        "issuers": {
+          "?": 17
+        },
+        "latest_not_after": "2027-08-01T21:19:03Z"
+      }
     },
     "email_security": {
       "section": "email_security",
       "source": "SPF/DMARC/DKIM-selector/MTA-STS via DoH",
       "status": "ok",
-      "ms": 132.1,
+      "ms": 125.2,
       "error": null,
       "data": {
         "mx": [
@@ -1025,7 +1049,7 @@
       "section": "reputation_archive",
       "source": "Wayback Machine availability + URLScan search (keyless)",
       "status": "ok",
-      "ms": 696.9,
+      "ms": 647.1,
       "error": null,
       "data": {
         "wayback": {
@@ -1064,5 +1088,5 @@
       "ipwho.is": "San Francisco"
     }
   ],
-  "duration_ms": 3874.5
+  "duration_ms": 12208.9
 }

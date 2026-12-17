@@ -2,6 +2,13 @@
   {
     "target": "example.com",
     "kind": "domain",
+    "scanned_at": "2026-12-17T05:41:51.558845+00:00",
+    "file": "20261217T054203Z-example-com.json",
+    "blocked": null
+  },
+  {
+    "target": "example.com",
+    "kind": "domain",
     "scanned_at": "2026-12-17T05:41:18.485620+00:00",
     "file": "20261217T054122Z-example-com.json",
     "blocked": null
