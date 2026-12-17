@@ -194,6 +194,7 @@ def update_html():
                         <h1 class="text-2xl font-bold">PagesXcrawler – Results Dashboard</h1>
                     </div>
                     <nav class="flex items-center gap-3 flex-wrap justify-center">
+                        <a href="scan.html" class="flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 rounded-lg text-sm font-medium transition"><i class="fas fa-satellite-dish"></i> Deep Scanner (IP/domain)</a>
                         <a href="past_crawls.html"
                            class="flex items-center gap-1 bg-indigo-500 hover:bg-indigo-400 px-3 py-1.5 rounded-lg text-sm font-medium transition">
                             <i class="fas fa-history"></i> Past Crawls
