@@ -1,0 +1,9 @@
+[
+  {
+    "target": "example.com",
+    "kind": "domain",
+    "scanned_at": "2026-12-17T05:41:18.485620+00:00",
+    "file": "20261217T054122Z-example-com.json",
+    "blocked": null
+  }
+]
